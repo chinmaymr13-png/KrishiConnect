@@ -4248,3 +4248,93 @@ textarea {
     transform: none;
   }
 }
+
+/* =========================================
+   KRISHICONNECT — AGRICULTURAL COLOUR PALETTE
+========================================= */
+:root {
+  --bg: #f7f5ec;
+  --surface: #ffffff;
+  --surface-2: #f5f7ef;
+  --text: #20352b;
+  --muted: #53665a;
+  --line: #dce3d7;
+  --green: #22633e;
+  --green-dark: #174d32;
+  --green-soft: #e1f3e6;
+  --gold: #896213;
+  --shadow: 0 8px 26px rgba(23,77,50,.07);
+  --brand-leaf: #65a844;
+  --brand-harvest: #e5b84b;
+  --brand-earth: #966747;
+  --brand-sky: #4d91c6;
+  --ai-tint: #e1f3e6;
+  --soil-tint: #f3e5d5;
+  --crop-tint: #fdf1ce;
+  --disease-tint: #fce5df;
+  --input-tint: #eaf3d9;
+  --weather-tint: #e1f0fc;
+  --market-tint: #eee5f8;
+  --scheme-tint: #ffedd5;
+}
+:root[data-theme="dark"] {
+  --bg: #111d16;
+  --surface: #1d2d23;
+  --surface-2: #24372b;
+  --text: #edf4ee;
+  --muted: #b5c7ba;
+  --line: #405648;
+  --green: #90d4a6;
+  --green-dark: #4a9b6a;
+  --green-soft: #294735;
+  --gold: #e5b84b;
+  --ai-tint: #294735;
+  --soil-tint: #403126;
+  --crop-tint: #42391f;
+  --disease-tint: #442d29;
+  --input-tint: #303f24;
+  --weather-tint: #233d50;
+  --market-tint: #382e49;
+  --scheme-tint: #433321;
+}
+.sidebar {
+  background: linear-gradient(165deg,#174d32,#103a26);
+  color: #f5faf4;
+  border-right-color: #326448;
+}
+.sidebar .brand, .sidebar .side-link { color: #f5faf4; }
+.sidebar .brand small, .sidebar .side-caption,
+.sidebar .farmer-mini small, .sidebar .side-foot { color: #c8e0ce; }
+.sidebar .side-link:hover, .sidebar .side-link.active {
+  background: #326448;
+  color: #fff;
+}
+.sidebar .nav-dot { background: #e5b84b; }
+.sidebar .farmer-mini { border-top-color: #50775e; }
+.sidebar .theme-switch { background: #244e35; color: #fff; border-color: #62856d; }
+.sidebar .logout-link { color: #ffd4bf; }
+.sidebar .language-picker { border-color: #62856d; color: #fff; }
+.sidebar .language-picker select { color: #fff; background: #244e35; }
+.voice-first-home, .welcome-banner {
+  background: linear-gradient(115deg,#174d32,#28794e);
+}
+.service-card, .soil-hero { --module-tint: var(--green-soft); }
+.service-card:has(img[src$="/farmer-ai.png"]), .soil-hero:has(img[src$="/farmer-ai.png"]) { --module-tint: var(--ai-tint); }
+.service-card:has(img[src$="/soil-analysis.png"]), .soil-hero:has(img[src$="/soil-analysis.png"]) { --module-tint: var(--soil-tint); }
+.service-card:has(img[src$="/crop-health.png"]), .soil-hero:has(img[src$="/crop-health.png"]) { --module-tint: var(--crop-tint); }
+.service-card:has(img[src$="/disease-diagnosis.png"]), .soil-hero:has(img[src$="/disease-diagnosis.png"]) { --module-tint: var(--disease-tint); }
+.service-card:has(img[src$="/input-suggestion.png"]), .soil-hero:has(img[src$="/input-suggestion.png"]) { --module-tint: var(--input-tint); }
+.service-card:has(.service-icon.sky), .service-card:has(img[src$="/weather.png"]) { --module-tint: var(--weather-tint); }
+.service-card:has(img[src$="/market.png"]), .soil-hero:has(img[src$="/market.png"]) { --module-tint: var(--market-tint); }
+.service-card:has(img[src$="/government-schemes.png"]), .soil-hero:has(img[src$="/government-schemes.png"]) { --module-tint: var(--scheme-tint); }
+.service-card, .soil-hero { background: linear-gradient(125deg,var(--module-tint),var(--surface)); }
+.service-card:hover { border-color: var(--brand-leaf); }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .send-button,
+:root[data-theme="dark"] .message.user .bubble,
+:root[data-theme="dark"] .ai-avatar { background: #90d4a6; color: #142b1d; }
+:root[data-theme="dark"] .welcome-banner .btn-primary { background: #fff; color: #174d32; }
+:root[data-theme="dark"] .status-pill.live { background: var(--green-soft); }
+:root[data-theme="dark"] .notice-card { background: #42391f; border-color: #77633c; color: #f6e3b6; }
+:root[data-theme="dark"] .notice-card.warning { background: #442d29; border-color: #86594c; color: #ffdbcc; }
+.sidebar button:focus-visible, .service-card:focus-visible { outline: 3px solid #e5b84b; outline-offset: 2px; }
