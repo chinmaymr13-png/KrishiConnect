@@ -1,7 +1,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 
-import { PageIntro, Field } from "../components/Shared";
+import { Field } from "../components/Shared";
 
 import {
   extractSoilReport,
@@ -65,7 +65,7 @@ const translations = {
     improvements: "Soil improvement plan",
     limitations: "Limitations and precautions",
     disclaimer: "AI recommendations are preliminary. Confirm with a local agriculture expert before making farming decisions.",
-    cropPlanner: "Open Crop Health planner",
+    cropPlanner: "Open Crop Diary planner",
     savedReport: "Previously saved soil report",
     lastSaved: "Last saved",
     viewPrevious: "View previous assessment",
@@ -851,16 +851,27 @@ useEffect(() => {
 
   return (
     <>
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={
-          <span className="status-pill">
-            {t.saved}
-          </span>
-        }
-      />
+  <div className="soil-hero">
+  <div className="soil-hero-content">
+    <span className="soil-hero-kicker">
+      🌱 {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.saved}
+    </span>
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/soil-analysis.png`}
+    alt=""
+  />
+</div>
 
       <div className="notice-card">
         <b>{t.important}</b> {t.notice}

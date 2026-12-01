@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 function PageIntro({ kicker, title, desc, action }) {
@@ -30,21 +29,53 @@ function Stat({ icon, label, value, sub, tone }) {
   );
 }
 
-function Service({ icon, color, title, text, onClick, tag }) {
-  const isTextSymbol = ['✦', '⚕', '▦', '☼', '↗', '▣'].includes(icon);
+function Service({
+  icon,
+  image,
+  color,
+  title,
+  text,
+  onClick,
+  tag
+}) {
+  const [imageFailed, setImageFailed] = React.useState(false);
+
+  const isTextSymbol = [
+    '✦', '⚕', '▦', '☼', '↗', '▣'
+  ].includes(icon);
+
+  const showImage = image && !imageFailed;
 
   return (
-    <button className="service-card" onClick={onClick}>
-      <div
-        className={`service-icon ${color} ${
-          isTextSymbol ? 'text-symbol-icon' : ''
-        }`}
-      >
-        {icon}
-      </div>
+    <button
+      className={`service-card ${showImage ? 'service-card-illustrated' : ''}`}
+      onClick={onClick}
+      type="button"
+    >
+      {showImage ? (
+        <div className="service-image-wrap">
+          <img
+            src={`${import.meta.env.BASE_URL}${image}`}
+            className="service-image"
+            alt=""
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        </div>
+      ) : (
+        <div
+          className={`service-icon ${color} ${
+            isTextSymbol ? 'text-symbol-icon' : ''
+          }`}
+        >
+          {icon}
+        </div>
+      )}
 
       <div className="service-copy">
-        {tag && <span className="service-tag">{tag}</span>}
+        {tag && (
+          <span className="service-tag">{tag}</span>
+        )}
 
         <b>{title}</b>
 

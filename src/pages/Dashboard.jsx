@@ -277,6 +277,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="✦"
+          image="images/farmer-ai.png"
           color="green"
           title={t('Farmer AI', 'ರೈತ AI', 'किसान AI')}
           text={t(
@@ -290,6 +291,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="🧪"
+          image="images/soil-analysis.png"
           color="blue"
           title={t('Soil analysis', 'ಮಣ್ಣಿನ ವಿಶ್ಲೇಷಣೆ', 'मिट्टी का विश्लेषण')}
           text={t(
@@ -302,8 +304,9 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="🌿"
+          image="images/crop-health.png"
           color="gold"
-          title={t('Crop Health', 'ಬೆಳೆ ಆರೋಗ್ಯ', 'फसल स्वास्थ्य')}
+          title={t('Crop Diary', 'ಬೆಳೆ ಆರೋಗ್ಯ', 'फसल स्वास्थ्य')}
           text={t(
             'Track crop stages, care tasks and harvest dates.',
             'ಬೆಳೆಯ ಹಂತಗಳು, ಆರೈಕೆ ಕೆಲಸಗಳು ಮತ್ತು ಕೊಯ್ಲಿನ ದಿನಾಂಕಗಳನ್ನು ಗಮನಿಸಿ.',
@@ -314,6 +317,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="⚕"
+          image="images/disease-diagnosis.png"
           color="orange"
           title={t('Disease diagnosis', 'ರೋಗ ಪತ್ತೆ', 'रोग की जाँच')}
           text={t(
@@ -326,6 +330,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="▦"
+          image="images/input-suggestion.png"
           color="blue"
           title={t('Input suggestions', 'ಕೃಷಿ ಪರಿಕರ ಸಲಹೆಗಳು', 'कृषि इनपुट सुझाव')}
           text={t(
@@ -338,6 +343,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="☼"
+          image="images/weather.png"
           color="sky"
           title={t('Weather', 'ಹವಾಮಾನ', 'मौसम')}
           text={t(
@@ -351,6 +357,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="↗"
+          image="images/market.png"
           color="purple"
           title={t('Market', 'ಮಾರುಕಟ್ಟೆ', 'बाज़ार')}
           text={t(
@@ -382,7 +389,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
           <div className="panel-head">
             <div>
               <span className="eyebrow">
-                {t('CROP HEALTH', 'ಬೆಳೆ ಆರೋಗ್ಯ', 'फसल स्वास्थ्य')}
+                {t('Crop Diary', 'ಬೆಳೆ ಆರೋಗ್ಯ', 'फसल स्वास्थ्य')}
               </span>
               <h3>{t('Your crop plans', 'ನಿಮ್ಮ ಬೆಳೆ ಯೋಜನೆಗಳು', 'आपकी फसल योजनाएँ')}</h3>
             </div>

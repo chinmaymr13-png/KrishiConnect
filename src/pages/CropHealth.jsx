@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { PageIntro, Empty, Field } from '../components/Shared';
+import { Empty, Field } from '../components/Shared';
 import { cropLibrary, stageLibrary } from '../data.js';
 import { dateISO, plusDays } from '../utils';
 
@@ -15,7 +15,7 @@ const translations = {
     chooseCrop: 'Choose crop',
     plantingDate: 'Planting / sowing date',
     duration: 'Estimated crop duration',
-    durationNote: "Indicative planning value from KrushiConnect's crop library; variety and local conditions can change the duration.",
+    durationNote: "Indicative planning value from KrishiConnect's crop library; variety and local conditions can change the duration.",
     reminders: 'Reminder preferences',
     watering: 'Watering',
     fertilizer: 'Fertilizer',
@@ -76,7 +76,7 @@ const translations = {
       ['Site preparation', 'Prepare pits, drainage and long-term root support.'],
       ['Establishment phase', 'Maintain plant survival and moisture balance.'],
       ['Vegetative maintenance', 'Monitor canopy health and nutrient needs.'],
-      ['Productive support', 'Maintain crop health and monitor pest pressure.'],
+      ['Productive support', 'Maintain Crop Diary and monitor pest pressure.'],
       ['Harvest cycle', 'Harvest mature produce and plan the next maintenance round.']
     ],
     vegetableStages: [
@@ -108,7 +108,7 @@ const translations = {
     chooseCrop: 'ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
     plantingDate: 'ನಾಟಿ / ಬಿತ್ತನೆ ದಿನಾಂಕ',
     duration: 'ಅಂದಾಜು ಬೆಳೆ ಅವಧಿ',
-    durationNote: 'KrushiConnect ಬೆಳೆ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಸಾಮಾನ್ಯ ಯೋಜನಾ ಅವಧಿ. ತಳಿ ಮತ್ತು ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗಳಿಂದ ಅವಧಿ ಬದಲಾಗಬಹುದು.',
+    durationNote: 'KrishiConnect ಬೆಳೆ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಸಾಮಾನ್ಯ ಯೋಜನಾ ಅವಧಿ. ತಳಿ ಮತ್ತು ಸ್ಥಳೀಯ ಪರಿಸ್ಥಿತಿಗಳಿಂದ ಅವಧಿ ಬದಲಾಗಬಹುದು.',
     reminders: 'ಜ್ಞಾಪನೆಗಳ ಆಯ್ಕೆಗಳು',
     watering: 'ನೀರುಣಿಸುವುದು',
     fertilizer: 'ಗೊಬ್ಬರ',
@@ -201,7 +201,7 @@ const translations = {
     chooseCrop: 'फसल चुनें',
     plantingDate: 'रोपाई / बुवाई की तारीख',
     duration: 'फसल की अनुमानित अवधि',
-    durationNote: 'KrushiConnect की फसल सूची पर आधारित सामान्य योजना अवधि। किस्म और स्थानीय परिस्थितियों के अनुसार अवधि बदल सकती है।',
+    durationNote: 'KrishiConnect की फसल सूची पर आधारित सामान्य योजना अवधि। किस्म और स्थानीय परिस्थितियों के अनुसार अवधि बदल सकती है।',
     reminders: 'रिमाइंडर विकल्प',
     watering: 'सिंचाई',
     fertilizer: 'उर्वरक',
@@ -454,12 +454,27 @@ function CropHealth({ plans, setPlans, diary, setDiary, notify, language = 'en' 
 
   return (
     <>
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={<span className="status-pill">{t.saved}</span>}
-      />
+      <div className="soil-hero">
+  <div className="soil-hero-content">
+    <span className="soil-hero-kicker">
+      🌾 {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.saved}
+    </span>
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/crop-health.png`}
+    alt=""
+  />
+</div>
 
       <div className="two-col planner-layout">
         <form className="panel-card" onSubmit={createPlan}>

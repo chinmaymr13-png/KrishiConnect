@@ -5,10 +5,7 @@ import React, {
   useRef
 } from "react";
 
-import {
-  PageIntro,
-  Field
-} from "../components/Shared";
+import {Field} from "../components/Shared";
 
 import {
   diagnoseCropDisease,
@@ -57,7 +54,7 @@ const translations = {
     reset: "Reset",
     analysing: "AI is analysing your crop...",
     analysingNote: "Examining symptoms and preparing crop-specific recommendations.",
-    result: "AI CROP HEALTH REPORT",
+    result: "AI Crop Health REPORT",
     preliminary: "Preliminary assessment",
     cropDetected: "Crop identification",
     diagnosis: "Possible diagnosis",
@@ -798,16 +795,29 @@ function DiseaseDiagnosis({
   return (
     <div data-no-translate>
 
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={
-          <span className="status-pill">
-            {t.status}
-          </span>
-        }
-      />
+      <div className="soil-hero">
+  <div className="soil-hero-content">
+
+    <span className="soil-hero-kicker">
+      🔍 {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.status}
+    </span>
+
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/disease-diagnosis.png`}
+    alt=""
+  />
+</div>
 
       <div className="notice-card warning">
         <b>{t.important}</b>{" "}

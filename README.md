@@ -29,7 +29,7 @@ The deployable static site is generated in `dist/`.
 - Soil-test input and preliminary rule-based observations
 - Dedicated guided disease/symptom case workflow with crop photo preview and local case history
 - Input-planning calculator for seed and fertilizer reference quantities, with explicit local-verification cautions
-- Crop Health planner with stage timelines and a local farm diary
+- Crop Diary planner with stage timelines and a local farm diary
 - Farmer AI chat interface with browser voice input/output, crop image preview and transparent local demo responses
 - Live current weather and seven-day forecast using Open-Meteo geocoding and forecast APIs
 - Government scheme summaries and official links

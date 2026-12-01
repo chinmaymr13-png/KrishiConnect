@@ -1,5 +1,5 @@
 
-name: Deploy KrushiConnect
+name: Deploy KrishiConnect
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build KrushiConnect
+      - name: Build KrishiConnect
         run: npm run build
         env:
           VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}

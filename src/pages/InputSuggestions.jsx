@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { PageIntro, Stat, Field } from '../components/Shared';
+import { Stat, Field } from '../components/Shared';
 
 const inputReference = {
   rice: {
@@ -78,7 +78,7 @@ const translations = {
     desc: 'Estimate seed requirements and review input categories for the selected crop and land area.',
     status: 'Local reference calculator',
     warningTitle: 'Read before using estimates:',
-    warning: "KrushiConnect's source contains per-acre reference rates, but they are not verified for every variety, sowing method, soil or season. These calculations are planning references only. Confirm seed rate and fertilizer recommendations with your soil-test report, seed supplier and local KVK. This tool does not calculate pesticide dose or recommend a chemical.",
+    warning: "KrishiConnect's source contains per-acre reference rates, but they are not verified for every variety, sowing method, soil or season. These calculations are planning references only. Confirm seed rate and fertilizer recommendations with your soil-test report, seed supplier and local KVK. This tool does not calculate pesticide dose or recommend a chemical.",
     calculator: 'INPUT CALCULATOR',
     farmDetails: 'Farm and crop details',
     crop: 'Crop',
@@ -136,7 +136,7 @@ const translations = {
     desc: 'ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆ ಮತ್ತು ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣಕ್ಕೆ ಬೇಕಾದ ಬೀಜದ ಪ್ರಮಾಣವನ್ನು ಅಂದಾಜಿಸಿ ಮತ್ತು ಕೃಷಿ ಪರಿಕರಗಳ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
     status: 'ಸ್ಥಳೀಯ ಉಲ್ಲೇಖ ಕ್ಯಾಲ್ಕುಲೇಟರ್',
     warningTitle: 'ಅಂದಾಜು ಬಳಸುವ ಮೊದಲು ಓದಿ:',
-    warning: 'KrushiConnect ನಲ್ಲಿ ಪ್ರತಿ ಎಕರೆಗೆ ಉಲ್ಲೇಖ ದರಗಳನ್ನು ನೀಡಲಾಗಿದೆ. ಆದರೆ ಅವು ಪ್ರತಿಯೊಂದು ತಳಿ, ಬಿತ್ತನೆ ವಿಧಾನ, ಮಣ್ಣು ಅಥವಾ ಋತುವಿಗೆ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿಲ್ಲ. ಈ ಲೆಕ್ಕಾಚಾರಗಳು ಯೋಜನೆಗಾಗಿ ಮಾತ್ರ. ಬೀಜದ ಪ್ರಮಾಣ ಮತ್ತು ಗೊಬ್ಬರದ ಸಲಹೆಯನ್ನು ಮಣ್ಣಿನ ಪರೀಕ್ಷಾ ವರದಿ, ಬೀಜ ಪೂರೈಕೆದಾರರು ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದೊಂದಿಗೆ ದೃಢಪಡಿಸಿಕೊಳ್ಳಿ. ಈ ಸಾಧನವು ಕೀಟನಾಶಕದ ಪ್ರಮಾಣವನ್ನು ಲೆಕ್ಕಿಸುವುದಿಲ್ಲ ಅಥವಾ ರಾಸಾಯನಿಕವನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ.',
+    warning: 'KrishiConnect ನಲ್ಲಿ ಪ್ರತಿ ಎಕರೆಗೆ ಉಲ್ಲೇಖ ದರಗಳನ್ನು ನೀಡಲಾಗಿದೆ. ಆದರೆ ಅವು ಪ್ರತಿಯೊಂದು ತಳಿ, ಬಿತ್ತನೆ ವಿಧಾನ, ಮಣ್ಣು ಅಥವಾ ಋತುವಿಗೆ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿಲ್ಲ. ಈ ಲೆಕ್ಕಾಚಾರಗಳು ಯೋಜನೆಗಾಗಿ ಮಾತ್ರ. ಬೀಜದ ಪ್ರಮಾಣ ಮತ್ತು ಗೊಬ್ಬರದ ಸಲಹೆಯನ್ನು ಮಣ್ಣಿನ ಪರೀಕ್ಷಾ ವರದಿ, ಬೀಜ ಪೂರೈಕೆದಾರರು ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರದೊಂದಿಗೆ ದೃಢಪಡಿಸಿಕೊಳ್ಳಿ. ಈ ಸಾಧನವು ಕೀಟನಾಶಕದ ಪ್ರಮಾಣವನ್ನು ಲೆಕ್ಕಿಸುವುದಿಲ್ಲ ಅಥವಾ ರಾಸಾಯನಿಕವನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ.',
     calculator: 'ಕೃಷಿ ಪರಿಕರಗಳ ಕ್ಯಾಲ್ಕುಲೇಟರ್',
     farmDetails: 'ಜಮೀನು ಮತ್ತು ಬೆಳೆ ವಿವರಗಳು',
     crop: 'ಬೆಳೆ',
@@ -194,7 +194,7 @@ const translations = {
     desc: 'चुनी गई फसल और खेत के क्षेत्रफल के अनुसार बीज की आवश्यकता का अनुमान लगाएं और कृषि सामग्री की जानकारी देखें।',
     status: 'स्थानीय संदर्भ कैलकुलेटर',
     warningTitle: 'अनुमान इस्तेमाल करने से पहले पढ़ें:',
-    warning: 'KrushiConnect में प्रति एकड़ संदर्भ दरें दी गई हैं, लेकिन ये हर किस्म, बुवाई विधि, मिट्टी या मौसम के लिए सत्यापित नहीं हैं। ये गणनाएं केवल योजना बनाने के लिए हैं। बीज दर और उर्वरक की सलाह की पुष्टि अपनी मिट्टी जांच रिपोर्ट, बीज विक्रेता और स्थानीय कृषि विज्ञान केंद्र से करें। यह टूल कीटनाशक की मात्रा की गणना या किसी रसायन की सिफारिश नहीं करता है।',
+    warning: 'KrishiConnect में प्रति एकड़ संदर्भ दरें दी गई हैं, लेकिन ये हर किस्म, बुवाई विधि, मिट्टी या मौसम के लिए सत्यापित नहीं हैं। ये गणनाएं केवल योजना बनाने के लिए हैं। बीज दर और उर्वरक की सलाह की पुष्टि अपनी मिट्टी जांच रिपोर्ट, बीज विक्रेता और स्थानीय कृषि विज्ञान केंद्र से करें। यह टूल कीटनाशक की मात्रा की गणना या किसी रसायन की सिफारिश नहीं करता है।',
     calculator: 'कृषि इनपुट कैलकुलेटर',
     farmDetails: 'खेत और फसल का विवरण',
     crop: 'फसल',
@@ -296,13 +296,29 @@ function InputSuggestions({ farmer, inputPlans, setInputPlans, notify, language 
 
   return (
     <>
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={<span className="status-pill">{t.status}</span>}
-      />
+      <div className="soil-hero">
+  <div className="soil-hero-content">
 
+    <span className="soil-hero-kicker">
+      🧺 {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.status}
+    </span>
+
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/input-suggestion.png`}
+    alt=""
+  />
+</div>
       <div className="notice-card warning">
         <b>{t.warningTitle}</b> {t.warning}
       </div>

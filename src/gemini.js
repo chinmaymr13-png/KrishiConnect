@@ -805,7 +805,7 @@ export async function diagnoseCropDisease(
   }
 
   const prompt = `
-You are KrishiConnect's AI crop health assistant
+You are KrishiConnect's AI Crop Diary assistant
 helping Indian farmers.
 
 Analyse the supplied crop information and,
@@ -843,7 +843,7 @@ the assessment is based on reported symptoms.
 
 3. POSSIBLE DIAGNOSIS
 
-Identify the most plausible crop health problem.
+Identify the most plausible Crop Diary problem.
 
 Consider:
 

@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { PageIntro, Field } from '../components/Shared';
+import { Field } from '../components/Shared';
 
 const translations = {
   en: {
@@ -267,12 +267,29 @@ function MarketPage({ farmer, language = 'en' }) {
 
   return (
     <>
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={<span className="status-pill">{t.source}</span>}
-      />
+      <div className="soil-hero">
+  <div className="soil-hero-content">
+
+    <span className="soil-hero-kicker">
+      🛒 {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.source}
+    </span>
+
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/market.png`}
+    alt=""
+  />
+</div>
 
       <div className="notice-card">
         <b>{t.accuracyTitle}</b> {t.accuracy}

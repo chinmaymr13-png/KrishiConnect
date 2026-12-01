@@ -8,7 +8,7 @@ const translations = {
     speech: 'en-IN',
     title: 'Your AI Farming Assistant',
     subtitle: 'Ask anything about farming, crops, soil and plant care.',
-    welcome: 'Namaste! I am your KrushiConnect Farmer AI. How can I help with your farming today?',
+    welcome: 'Namaste! I am your KrishiConnect Farmer AI. How can I help with your farming today?',
     placeholder: 'Ask your farming question...',
     send: 'Send',
     listening: 'Listening...',
@@ -76,7 +76,7 @@ const translations = {
     speech: 'hi-IN',
     title: 'आपका AI किसान सहायक',
     subtitle: 'खेती, फसल, मिट्टी और पौधों की देखभाल के बारे में पूछें।',
-    welcome: 'नमस्ते! मैं आपका KrushiConnect Farmer AI हूँ। आज मैं आपकी खेती में कैसे मदद कर सकता हूँ?',
+    welcome: 'नमस्ते! मैं आपका KrishiConnect Farmer AI हूँ। आज मैं आपकी खेती में कैसे मदद कर सकता हूँ?',
     placeholder: 'अपना खेती से जुड़ा सवाल लिखें...',
     send: 'भेजें',
     listening: 'सुन रहा हूँ...',
@@ -383,25 +383,30 @@ export default function FarmerAI({
   return (
     <div style={styles.page}>
 
-      {/* Header */}
-      <div style={styles.header}>
-        <div style={styles.icon}>✦</div>
+      {/* Farmer AI Hero */}
+<div className="soil-hero">
+  <div className="soil-hero-content">
 
-        <div>
-          <h2 style={styles.heading}>
-            {lang.title}
-          </h2>
+    <span className="soil-hero-kicker">
+      🤖 Farmer AI
+    </span>
 
-          <p style={styles.subtitle}>
-            {lang.subtitle}
-          </p>
-        </div>
-      </div>
+    <h1>{lang.title}</h1>
 
-      <div style={styles.languageTag}>
-        🌐 {lang.name}
-      </div>
+    <p>{lang.subtitle}</p>
 
+    <span className="status-pill">
+      🌐 {lang.name}
+    </span>
+
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/farmer-ai.png`}
+    alt=""
+  />
+</div>
       {/* Chat area */}
       <div style={styles.chatBox}>
 
@@ -418,9 +423,11 @@ export default function FarmerAI({
               }}
             >
               {message.from === 'ai' && (
-                <div style={styles.avatar}>
-                  ✦
-                </div>
+               <img
+              src={`${import.meta.env.BASE_URL}images/farmer-ai.png`}
+              style={styles.avatar}
+              alt=""
+/>
               )}
 
               <div
@@ -458,7 +465,11 @@ export default function FarmerAI({
 
           {sending && (
             <div style={styles.messageRow}>
-              <div style={styles.avatar}>✦</div>
+              <img
+              src={`${import.meta.env.BASE_URL}images/farmer-ai.png`}
+              style={styles.avatar}
+              alt=""
+              />
 
               <div style={styles.aiBubble}>
                 {lang.thinking} ⏳
@@ -668,15 +679,14 @@ const styles = {
   },
 
   avatar: {
-    width: '34px',
-    height: '34px',
-    flexShrink: 0,
-    borderRadius: '50%',
-    background: '#e2f2e5',
-    color: '#258044',
-    display: 'grid',
-    placeItems: 'center'
-  },
+  width: '44px',
+  height: '44px',
+  flexShrink: 0,
+  borderRadius: '50%',
+  objectFit: 'cover',
+  border: '2px solid #65A844',
+  boxShadow: '0 2px 8px rgba(0,0,0,0.10)'
+},
 
   bubble: {
     maxWidth: '78%',

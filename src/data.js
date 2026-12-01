@@ -50,7 +50,7 @@ export const stageLibrary = {
     ['Site preparation', .14, 'Prepare pits, drainage and long-term root support.'],
     ['Establishment phase', .18, 'Maintain plant survival and moisture balance.'],
     ['Vegetative maintenance', .26, 'Monitor canopy health and nutrient needs.'],
-    ['Productive support', .24, 'Maintain crop health and monitor pest pressure.'],
+    ['Productive support', .24, 'Maintain Crop Diary and monitor pest pressure.'],
     ['Harvest cycle', .18, 'Harvest mature produce and plan the next maintenance round.']
   ],
   vegetable: [
