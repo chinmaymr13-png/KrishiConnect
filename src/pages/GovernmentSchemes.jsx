@@ -1,6 +1,5 @@
 
 import React, { useState } from 'react';
-import { PageIntro } from '../components/Shared';
 import { schemes } from '../data.js';
 
 const translations = {
@@ -63,13 +62,29 @@ function SchemesPage({ language = 'en' }) {
 
   return (
     <>
-      <PageIntro
-        kicker={t.kicker}
-        title={t.title}
-        desc={t.desc}
-        action={<span className="status-pill">{t.officialLinks}</span>}
-      />
+      <div className="soil-hero">
+  <div className="soil-hero-content">
 
+    <span className="soil-hero-kicker">
+      🏛️ {t.kicker}
+    </span>
+
+    <h1>{t.title}</h1>
+
+    <p>{t.desc}</p>
+
+    <span className="status-pill">
+      {t.officialLinks}
+    </span>
+
+  </div>
+
+  <img
+    className="soil-hero-logo"
+    src={`${import.meta.env.BASE_URL}images/government-schemes.png`}
+    alt=""
+  />
+</div>
       <div className="search-bar panel-card">
         <span>⌕</span>
 

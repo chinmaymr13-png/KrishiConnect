@@ -370,6 +370,7 @@ function Dashboard({ farmer, soil, plans, diary, nav, language = 'en' }) {
 
         <Service
           icon="▣"
+          image="images/government-schemes.png"
           color="orange"
           title={t('Government schemes', 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು', 'सरकारी योजनाएँ')}
           text={t(
