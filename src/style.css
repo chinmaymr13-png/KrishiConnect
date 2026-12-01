@@ -1,0 +1,3542 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. ROOT VARIABLES AND THEMES
+========================================= */
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #20352b;
+    background: #f5f7f3;
+    font-synthesis: none;
+
+    --bg: #f5f7f3;
+    --surface: #fff;
+    --surface-2: #f7faf6;
+    --text: #20352b;
+    --muted: #718078;
+    --line: #e5ebe4;
+    --green: #1f7049;
+    --green-dark: #165738;
+    --green-soft: #e8f3eb;
+    --gold: #b77b28;
+    --shadow: 0 8px 26px rgba(30,58,42,.055);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #111a16;
+    --surface: #1a2720;
+    --surface-2: #202f27;
+    --text: #edf4ee;
+    --muted: #a0b1a6;
+    --line: #33443a;
+    --green: #70bd8d;
+    --green-dark: #4a9b6a;
+    --green-soft: #263d30;
+    --gold: #e4b96e;
+    --shadow: 0 8px 28px rgba(0,0,0,.2);
+}
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+/* =========================================
+   3. MAIN APP LAYOUT
+========================================= */
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 254px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 25px 17px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: 0;
+    background: none;
+    text-align: left;
+    padding: 2px 8px 28px;
+    color: var(--text);
+}
+
+.brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font: 800 23px Manrope;
+}
+
+.brand b {
+    display: block;
+    font: 800 16px Manrope;
+    letter-spacing: -.5px;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    margin-top: 3px;
+}
+
+.side-caption,
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.35px;
+    color: var(--muted);
+}
+
+.side-caption {
+    padding: 0 12px 11px;
+}
+
+.side-link {
+    height: 43px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    border-radius: 10px;
+    text-align: left;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 2px 0;
+    position: relative;
+}
+
+.side-link > span {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.side-link.active {
+    font-weight: 800;
+}
+
+.nav-dot {
+    width: 7px;
+    height: 7px;
+    background: #35a66b;
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.farmer-mini {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 13px 8px;
+    border-top: 1px solid var(--line);
+}
+
+.farmer-mini b,
+.farmer-mini small {
+    display: block;
+}
+
+.farmer-mini b {
+    font-size: 12px;
+}
+
+.farmer-mini small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e1eee4;
+    color: #236b45;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.avatar.small {
+    width: 29px;
+    height: 29px;
+    font-size: 12px;
+}
+
+.avatar.large {
+    width: 58px;
+    height: 58px;
+    font-size: 23px;
+}
+
+.theme-switch {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.side-foot {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 16px 8px 0;
+}
+
+.main-area {
+    margin-left: 254px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 90px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 17px 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar h1 {
+    font: 800 21px Manrope;
+    margin: 4px 0 0;
+    letter-spacing: -.5px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.location-chip {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    padding: 8px 11px;
+    border-radius: 30px;
+}
+
+.icon-button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.page-content {
+    width: min(1240px, 100%);
+    padding: 30px 42px 55px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.app-footer {
+    padding: 18px 42px;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.app-footer span {
+    padding: 0 6px;
+    color: var(--green);
+}
+
+.footer-note {
+    float: right;
+}
+
+/* =========================================
+   4. DASHBOARD WELCOME BANNER
+========================================= */
+
+.welcome-banner {
+    min-height: 220px;
+    background: linear-gradient(112deg, #164d34, #28784e);
+    border-radius: 18px;
+    color: white;
+    padding: 32px 38px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.welcome-tag {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+    color: #b8dfc3;
+}
+
+.welcome-banner h2 {
+    font: 800 27px Manrope;
+    margin: 9px 0;
+}
+
+.welcome-banner p {
+    font-size: 13px;
+    color: #d6e9dc;
+    margin-bottom: 20px;
+}
+
+.welcome-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-outline {
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid transparent;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.welcome-banner .btn-primary {
+    background: #fff;
+    color: #1e633f;
+}
+
+.btn-primary:hover {
+    filter: brightness(.95);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: rgba(255,255,255,.13);
+    border-color: rgba(255,255,255,.25);
+    color: white;
+}
+
+.btn-outline {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--green);
+}
+
+.banner-art {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    width: 300px;
+    height: 190px;
+    opacity: .75;
+}
+
+.sun {
+    position: absolute;
+    right: 62px;
+    top: 12px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #f0d18c;
+}
+
+.hill {
+    position: absolute;
+    bottom: -50px;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-one {
+    width: 270px;
+    height: 150px;
+    right: 0;
+    background: #72a978;
+}
+
+.hill-two {
+    width: 230px;
+    height: 130px;
+    right: 115px;
+    background: #4d9067;
+}
+
+.crop-stalk {
+    position: absolute;
+    right: 95px;
+    bottom: 28px;
+    font-size: 62px;
+}
+
+/* =========================================
+   5. DASHBOARD STATS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin: 19px 0 30px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.stat-icon.green {
+    background: #e8f3eb;
+}
+
+.stat-icon.gold {
+    background: #f8f0e3;
+}
+
+.stat-icon.blue {
+    background: #e8f0fa;
+}
+
+.stat-icon.purple {
+    background: #f1ebfa;
+}
+
+.stat-card span,
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stat-card strong {
+    display: block;
+    font: 800 17px Manrope;
+    margin: 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+.stat-card small {
+    font-size: 9px;
+}
+
+/* =========================================
+   6. SECTION HEADINGS
+========================================= */
+
+.section-heading,
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-heading {
+    margin: 0 0 14px;
+}
+
+.section-heading h3,
+.panel-head h3 {
+    font: 800 17px Manrope;
+    margin: 4px 0 0;
+    letter-spacing: -.3px;
+}
+
+.text-button {
+    border: 0;
+    background: none;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px;
+}
+
+/* =========================================
+   7. SERVICE CARDS
+========================================= */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 17px;
+    display: flex;
+    gap: 13px;
+    text-align: left;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    min-height: 144px;
+    transition: .2s;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: #a9cbb3;
+}
+
+.service-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.service-icon.green {
+    background: #e8f3eb;
+    color: #236b45;
+}
+
+.service-icon.blue {
+    background: #e8f0fa;
+}
+
+.service-icon.gold {
+    background: #f8f0e3;
+}
+
+.service-icon.sky {
+    background: #e6f3f7;
+}
+
+.service-icon.purple {
+    background: #f1ebfa;
+}
+
+.service-icon.orange {
+    background: #faeee5;
+}
+
+.service-copy {
+    min-width: 0;
+}
+
+.service-copy > b {
+    font: 800 14px Manrope;
+    display: block;
+    margin: 3px 0 5px;
+}
+
+.service-copy p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 9px;
+}
+
+.service-tag {
+    display: block;
+    font-size: 8px;
+    color: var(--green);
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.service-arrow {
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* =========================================
+   8. PANELS AND COLUMNS
+========================================= */
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.lower-grid {
+    margin-top: 18px;
+}
+
+.panel-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.panel-head {
+    margin-bottom: 15px;
+}
+
+.panel-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--green-soft);
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+}
+
+.active-plan,
+.soil-summary {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.crop-emoji {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.active-plan b,
+.soil-summary b {
+    font-size: 13px;
+}
+
+.active-plan p,
+.soil-summary p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 4px 0;
+}
+
+.progress-track {
+    height: 5px;
+    border-radius: 10px;
+    background: var(--line);
+    margin-top: 10px;
+    overflow: hidden;
+    width: 220px;
+    max-width: 100%;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    background: #4b9b67;
+    border-radius: 10px;
+}
+
+.soil-score {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 5px solid #c9e3cf;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font: 800 19px Manrope;
+    color: var(--green);
+}
+
+.soil-score small {
+    font: 600 8px 'DM Sans';
+    color: var(--muted);
+}
+
+/* =========================================
+   9. STATUS AND EMPTY STATES
+========================================= */
+
+.status-pill,
+.count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 30px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+    padding: 6px 9px;
+}
+
+.status-pill.live {
+    background: #e4f5e8;
+}
+
+.status-pill.live i,
+.online-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38a568;
+    display: inline-block;
+}
+
+.count-pill {
+    min-width: 25px;
+    justify-content: center;
+}
+
+.empty-state {
+    padding: 17px 0 4px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   10. PAGE INTRODUCTION
+========================================= */
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 21px;
+}
+
+.page-intro h2 {
+    font: 800 24px Manrope;
+    letter-spacing: -.7px;
+    margin: 6px 0;
+}
+
+.page-intro p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   11. NOTICES
+========================================= */
+
+.notice-card {
+    background: #f7f2e8;
+    border: 1px solid #eee2c9;
+    border-left: 4px solid #c28a3d;
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: #71582f;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.notice-card.warning {
+    background: #fff1eb;
+    border-color: #f2d8cb;
+    border-left-color: #d77b4c;
+    color: #80513a;
+}
+
+/* =========================================
+   12. FORMS
+========================================= */
+
+.form-panel {
+    padding: 23px;
+}
+
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.form-section-title > span {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: var(--green-soft);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.form-section-title h3 {
+    font: 800 15px Manrope;
+    margin: 0;
+}
+
+.form-section-title p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 3px 0 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.field > span,
+.form-label {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.search-bar input,
+.search-bar select,
+.chat-compose input {
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 11px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 11px;
+    outline: none;
+    width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.search-bar input:focus {
+    border-color: #70a982;
+    box-shadow: 0 0 0 3px rgba(58,137,83,.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 19px;
+    align-items: center;
+}
+
+.result-panel {
+    margin-top: 17px;
+}
+
+.result-panel h4 {
+    font: 800 13px Manrope;
+    margin: 15px 0 9px;
+}
+
+.result-list {
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.tag-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 13px;
+}
+
+.tag {
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 7px 10px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small-text {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   13. PLANNER
+========================================= */
+
+.planner-layout {
+    align-items: start;
+}
+
+.duration-note {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface-2);
+    border-radius: 9px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.duration-note b {
+    display: block;
+    color: var(--text);
+    font: 800 16px Manrope;
+    margin: 3px 0;
+}
+
+.duration-note small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.check-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.check-item {
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.check-item input {
+    accent-color: var(--green);
+}
+
+.plan-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.plan-list-item:last-child {
+    border: 0;
+}
+
+.plan-list-item b {
+    font-size: 12px;
+}
+
+.plan-list-item p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 3px 0;
+}
+
+.mini-delete {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* =========================================
+   14. TIMELINE AND ACTIVITY
+========================================= */
+
+.timeline-card,
+.diary-panel {
+    margin-top: 17px;
+}
+
+.timeline {
+    margin-top: 18px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 13px;
+    position: relative;
+    padding-bottom: 18px;
+}
+
+.timeline-item:not(:last-child):before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 29px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+}
+
+.timeline-marker {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.timeline-body {
+    flex: 1;
+}
+
+.timeline-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.timeline-head b {
+    font-size: 12px;
+}
+
+.timeline-head span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.timeline-body p,
+.timeline-body li {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.timeline-body p {
+    margin: 4px 0;
+}
+
+.timeline-body ul {
+    margin: 4px 0 0;
+    padding-left: 17px;
+}
+
+.notice-inline {
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.activity-list {
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.activity-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.activity-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #65a87a;
+}
+
+.activity-row > div {
+    flex: 1;
+}
+
+.activity-row b {
+    font-size: 11px;
+}
+
+.activity-row p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 3px 0 0;
+}
+
+/* =========================================
+   15. FARMER AI CHAT
+========================================= */
+
+.ai-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, .8fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.chat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.chat-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.ai-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.chat-top b,
+.chat-top small {
+    display: block;
+}
+
+.chat-top b {
+    font-size: 12px;
+}
+
+.chat-top small {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.chat-lang {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--surface-2);
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: var(--muted);
+}
+
+.chat-messages {
+    padding: 18px;
+    min-height: 350px;
+    max-height: 520px;
+    overflow: auto;
+    background: var(--surface-2);
+}
+
+.message {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.message.user .message-avatar {
+    background: #e8eef6;
+    color: #4c6e9a;
+}
+
+.bubble {
+    max-width: 83%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 11px 13px;
+    border-radius: 4px 12px 12px 12px;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.message.user .bubble {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+    border-radius: 12px 4px 12px 12px;
+}
+
+.speak-button {
+    display: block;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+    margin-top: 7px;
+    padding: 0;
+}
+
+.chat-image {
+    display: block;
+    max-width: 220px;
+    max-height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.chat-compose {
+    padding: 13px 15px;
+}
+
+.compose-row {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.compose-row input {
+    flex: 1;
+}
+
+.attach-button,
+.mic-button,
+.send-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.attach-button {
+    font-size: 20px;
+}
+
+.mic-button.listening {
+    background: #fae9e9;
+    color: #c33;
+}
+
+.send-button {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.compose-note {
+    font-size: 9px;
+    color: var(--muted);
+    display: block;
+    margin: 9px 2px 0;
+}
+
+.image-pending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.image-pending img {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.image-pending button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.ai-aside .panel-card {
+    margin-bottom: 13px;
+}
+
+.ai-aside h3 {
+    font: 800 14px Manrope;
+    margin: 7px 0 13px;
+}
+
+.prompt-chip {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px;
+    margin-top: 7px;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.prompt-chip span {
+    color: var(--green);
+}
+
+.ai-aside .notice-card {
+    font-size: 10px;
+}
+
+.ai-aside .notice-card p {
+    margin: 6px 0 0;
+}
+
+/* =========================================
+   16. SEARCH BAR
+========================================= */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 11px 14px;
+}
+
+.search-bar > span {
+    color: var(--green);
+    font-size: 18px;
+}
+
+.search-bar input {
+    border: 0;
+    background: transparent;
+    flex: 1;
+    min-width: 100px;
+}
+
+.search-bar select {
+    width: 130px;
+}
+
+/* =========================================
+   17. WEATHER
+========================================= */
+
+.weather-hero {
+    background: linear-gradient(115deg, #1e5b7a, #318a98);
+    border-radius: 15px;
+    padding: 25px 28px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-place {
+    font-size: 11px;
+    color: #d2e8ef;
+}
+
+.weather-temp {
+    font: 800 62px Manrope;
+    letter-spacing: -4px;
+    margin: 6px 0;
+}
+
+.weather-temp small {
+    font-size: 24px;
+}
+
+.weather-hero b {
+    font-size: 13px;
+}
+
+.weather-hero p {
+    font-size: 10px;
+    color: #d2e8ef;
+    margin: 8px 0;
+}
+
+.weather-symbol {
+    font-size: 78px;
+    align-self: center;
+    padding: 0 25px;
+}
+
+.weather-metrics {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 28px;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 13px;
+}
+
+.weather-metrics span,
+.weather-metrics b {
+    display: block;
+}
+
+.weather-metrics span {
+    font-size: 9px;
+    color: #d2e8ef;
+}
+
+.weather-metrics b {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 13px 0 17px;
+}
+
+.forecast-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.forecast-card > b {
+    font-size: 10px;
+}
+
+.forecast-card > span {
+    font-size: 24px;
+}
+
+.forecast-card small {
+    font-size: 8px;
+    color: var(--muted);
+    min-height: 18px;
+}
+
+.forecast-card strong {
+    font-size: 10px;
+}
+
+.forecast-card em {
+    font-size: 8px;
+    color: var(--muted);
+    font-style: normal;
+}
+
+.weather-advice {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.weather-advice b {
+    color: var(--text);
+}
+
+.weather-advice p {
+    margin: 6px 0;
+}
+
+.weather-advice small {
+    font-size: 9px;
+}
+
+/* =========================================
+   18. MARKET
+========================================= */
+
+.market-search {
+    margin-bottom: 15px;
+}
+
+.market-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.market-source-card {
+    display: flex;
+    gap: 11px;
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.market-source-card > span {
+    font-size: 23px;
+}
+
+.market-source-card b {
+    font-size: 12px;
+}
+
+.market-source-card p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.market-source-card small {
+    font-size: 9px;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.compare-grid > div {
+    background: var(--surface-2);
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.compare-grid b {
+    font-size: 10px;
+}
+
+.compare-grid p {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 5px 0 0;
+}
+
+/* =========================================
+   19. GOVERNMENT SCHEMES
+========================================= */
+
+.scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.scheme-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 17px;
+    box-shadow: var(--shadow);
+}
+
+.scheme-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.scheme-icon {
+    width: 35px;
+    height: 35px;
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.scheme-card h3 {
+    font: 800 14px Manrope;
+    margin: 7px 0;
+}
+
+.scheme-card p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+/* =========================================
+   20. SOIL LIBRARY
+========================================= */
+
+.soil-library-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.soil-type-card {
+    display: flex;
+    gap: 15px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.soil-illustration {
+    width: 78px;
+    min-width: 78px;
+    height: 110px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--surface-2);
+    display: block;
+}
+
+.soil-1 {
+    background: linear-gradient(160deg, #d89c72, #9c5037);
+}
+
+.soil-2 {
+    background: linear-gradient(160deg, #c9a17b, #6c503e);
+}
+
+.soil-3 {
+    background: linear-gradient(160deg, #b9a18a, #75604d);
+}
+
+.soil-4 {
+    background: linear-gradient(160deg, #8e9874, #4d5f42);
+}
+
+.soil-5 {
+    background: linear-gradient(160deg, #d6c09b, #ad9067);
+}
+
+.soil-type-card h3 {
+    font: 800 13px Manrope;
+    margin: 5px 0 7px;
+}
+
+.soil-type-card p {
+    font-size: 9px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+/* =========================================
+   21. PROFILE AND NOTIFICATIONS
+========================================= */
+
+.profile-form {
+    max-width: 900px;
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+}
+
+.profile-head h3 {
+    font: 800 16px Manrope;
+    margin: 0;
+}
+
+.profile-head p {
+    font-size: 10px;
+    margin: 4px 0 0;
+}
+
+.toast-note {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #1e6240;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    z-index: 99;
+}
+
+/* =========================================
+   22. HISTORY
+========================================= */
+
+.history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 15px;
+}
+
+.history-card strong,
+.history-card small {
+    display: block;
+}
+
+.history-card strong {
+    font: 800 24px Manrope;
+    margin: 9px 0 4px;
+}
+
+.history-card small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =========================================
+   23. MARKET TABLE
+========================================= */
+
+.market-result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 9px;
+    font-size: 12px;
+}
+
+.market-table {
+    font-size: 10px;
+    color: var(--text);
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.market-table th {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 800;
+    background: var(--surface-2);
+    border-color: var(--line);
+}
+
+.market-table td {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line);
+}
+
+/* =========================================
+   24. IMAGE UPLOAD
+========================================= */
+
+.upload-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px dashed var(--line);
+    background: var(--surface-2);
+    padding: 12px;
+    border-radius: 9px;
+    margin: -3px 0 15px;
+    font-size: 10px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.upload-control input {
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.upload-control small {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* =========================================
+   25. CROP DIAGNOSIS AND INPUT SUGGESTIONS
+========================================= */
+
+.symptom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px 0 18px;
+}
+
+.diagnosis-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 14px 0;
+    border: 1px solid var(--line, #ddd);
+}
+
+.input-category {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, #ddd);
+}
+
+.input-category:last-child {
+    border-bottom: 0;
+}
+
+.input-category b {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-category p {
+    margin: 0;
+    color: var(--muted, #667085);
+    font-size: .92rem;
+}
+
+.input-stats {
+    margin: 18px 0;
+}
+
+/* =========================================
+   26. LOGIN PAGE
+========================================= */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    background: #f5f7f3;
+    color: #20352b;
+}
+
+.login-visual {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 38px 6.5%;
+    background: linear-gradient(145deg, #123e2b, #1e6842 58%, #367d4d);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-brand .brand-mark {
+    background: #f3d28f;
+    color: #214d34;
+}
+
+.login-brand b,
+.login-brand small {
+    display: block;
+}
+
+.login-brand b {
+    font: 800 19px Manrope;
+}
+
+.login-brand small {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+    color: #c7dfce;
+    margin-top: 4px;
+}
+
+.login-message {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    max-width: 590px;
+    padding: 55px 0 110px;
+}
+
+.login-kicker {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    color: #d9e9bd;
+}
+
+.login-message h1 {
+    font: 800 clamp(34px, 4vw, 58px)/1.1 Manrope;
+    letter-spacing: -1.7px;
+    margin: 20px 0 17px;
+    max-width: 570px;
+}
+
+.login-message > p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d8e8dd;
+    max-width: 490px;
+}
+
+.login-benefits {
+    display: grid;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.login-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+    color: #f2f7f1;
+}
+
+.login-benefits div:first-letter {
+    font-size: 21px;
+}
+
+.login-landscape {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 235px;
+    overflow: hidden;
+    background: linear-gradient(180deg, transparent, rgba(8,35,23,.25));
+}
+
+.login-sun {
+    position: absolute;
+    right: 20%;
+    top: 10px;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: #f2d58d;
+    box-shadow: 0 0 55px rgba(242,213,141,.28);
+}
+
+.login-hill {
+    position: absolute;
+    bottom: -110px;
+    border-radius: 50% 50% 0 0;
+}
+
+.login-hill.h1 {
+    height: 220px;
+    width: 85%;
+    left: -10%;
+    background: #559365;
+}
+
+.login-hill.h2 {
+    height: 185px;
+    width: 85%;
+    right: -13%;
+    background: #39784e;
+}
+
+.login-field-lines {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 85px;
+    background: repeating-linear-gradient(
+        174deg,
+        transparent 0 13px,
+        rgba(231,239,197,.17) 14px 16px
+    );
+}
+
+.login-foot {
+    position: absolute;
+    bottom: 22px;
+    left: 6.5%;
+    z-index: 2;
+    font-size: 9px;
+    color: #d5e6d8;
+}
+
+.login-form-side {
+    padding: 34px clamp(24px, 6vw, 90px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.language-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 35px;
+    font-size: 11px;
+    color: #617368;
+}
+
+.language-top select,
+.language-picker select {
+    border: 1px solid #dce6dd;
+    background: #fff;
+    border-radius: 9px;
+    padding: 9px 12px;
+    color: #214b35;
+    font-weight: 700;
+}
+
+.login-card {
+    width: min(440px, 100%);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e3ebe3;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 18px 55px rgba(25,62,39,.09);
+}
+
+.login-card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: #e7f3e9;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 19px;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    background: #f2f6f1;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.login-tabs button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 10px;
+    border-radius: 8px;
+    color: #6d7b72;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.login-tabs button.selected {
+    background: #fff;
+    color: #216b45;
+    box-shadow: 0 2px 7px rgba(20,50,30,.08);
+}
+
+.login-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: #829187;
+    font-weight: 800;
+}
+
+.login-card h2 {
+    font: 800 25px Manrope;
+    margin: 8px 0 7px;
+    color: #20352b;
+}
+
+.login-subtitle {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #7b8b80;
+    margin: 0 0 20px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #40584a;
+    margin: 13px 0;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px 13px;
+    border: 1px solid #dfe8df;
+    border-radius: 9px;
+    background: #fbfdfb;
+    outline: none;
+    font-size: 12px;
+    color: #20352b;
+}
+
+.login-card input:focus {
+    border-color: #6ba77b;
+    box-shadow: 0 0 0 3px rgba(69,139,89,.1);
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #1f7049;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.login-submit span {
+    font-size: 18px;
+}
+
+.login-switch {
+    text-align: center;
+    font-size: 10px;
+    color: #75857a;
+    margin: 18px 0;
+}
+
+.login-switch button {
+    border: 0;
+    background: none;
+    color: #1f7049;
+    font-weight: 800;
+}
+
+.login-demo-note {
+    font-size: 9px;
+    line-height: 1.5;
+    color: #8a978e;
+    background: #f6f8f5;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.login-error {
+    font-size: 10px;
+    color: #b43d35;
+    margin: 10px 0 0;
+}
+
+/* =========================================
+   27. LANGUAGE SELECTOR
+========================================= */
+
+.language-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 3px 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.language-picker select {
+    border: 0;
+    background: transparent;
+    padding: 5px 3px;
+    font-size: 11px;
+    outline: none;
+    color: var(--text);
+}
+
+.logout-link {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #a65c4b;
+    text-align: left;
+    padding: 10px 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   28. VOICE-FIRST FARMER AI HOME
+========================================= */
+
+.voice-first-home {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px 38px;
+    border-radius: 19px;
+    background: linear-gradient(112deg, #154c33, #28794e);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-first-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.voice-first-home h2 {
+    font: 800 28px Manrope;
+    margin: 10px 0;
+}
+
+.voice-first-home p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d9e9de;
+    max-width: 550px;
+    margin: 0 0 13px;
+}
+
+.voice-home-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: #d8eadc;
+}
+
+.voice-home-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a9e2b8;
+}
+
+.voice-home-status i.pulse-dot {
+    background: #ffcf80;
+    box-shadow: 0 0 0 6px rgba(255,207,128,.15);
+}
+
+.voice-transcript {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #fff4d8;
+}
+
+.voice-home-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.voice-home-mic,
+.voice-home-speak,
+.voice-home-type {
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.voice-home-mic {
+    background: #fff;
+    color: #1e653f;
+}
+
+.voice-home-mic span {
+    font-size: 19px;
+}
+
+.voice-home-mic.is-listening {
+    background: #ffebdf;
+    color: #a43e2b;
+}
+
+.voice-home-speak,
+.voice-home-type {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+}
+
+/* =========================================
+   29. VOICE ORBIT GRAPHIC
+========================================= */
+
+.voice-orbit {
+    width: 220px;
+    height: 200px;
+    position: relative;
+    flex-shrink: 0;
+    margin-right: 35px;
+}
+
+.orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    inset: 10px 0;
+}
+
+.ring-b {
+    inset: 30px 20px;
+    transform: rotate(-30deg);
+    border-style: dashed;
+}
+
+.voice-orbit-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 30%, #f5e0a5, #e2b86e);
+    font-size: 47px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.16);
+}
+
+.orbit-leaf {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.15);
+    display: grid;
+    place-items: center;
+}
+
+.leaf-a {
+    top: 0;
+    left: 20px;
+}
+
+.leaf-b {
+    right: 0;
+    top: 30px;
+}
+
+.leaf-c {
+    bottom: 0;
+    left: 40px;
+}
+
+/* =========================================
+   30. VOICE CHAT
+========================================= */
+
+.voice-chat-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 17px;
+    background: linear-gradient(110deg, #e8f4eb, #f3f8ed);
+    border-bottom: 1px solid var(--line);
+}
+
+.voice-chat-banner b,
+.voice-chat-banner small {
+    display: block;
+}
+
+.voice-chat-banner b {
+    font-size: 12px;
+    color: #245c3d;
+}
+
+.voice-chat-banner small {
+    font-size: 10px;
+    color: #6c8272;
+    margin-top: 4px;
+}
+
+.voice-chat-mic {
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    background: #1f7049;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 5px 14px rgba(31,112,73,.2);
+}
+
+.voice-chat-mic.is-listening {
+    background: #bd5147;
+    animation: micPulse 1.3s infinite;
+}
+
+.voice-inline-status {
+    padding: 8px 15px;
+    background: #fff9e9;
+    color: #8b6729;
+    font-size: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+@keyframes micPulse {
+    50% {
+        box-shadow: 0 0 0 8px rgba(189,81,71,.15);
+    }
+}
+
+/* =========================================
+   31. RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-area {
+        margin-left: 220px;
+    }
+
+    .page-content {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 15px 25px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .market-links {
+        grid-template-columns: 1fr;
+    }
+
+    .scheme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   32. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        height: 66px;
+        padding: 5px 7px;
+        background: var(--surface);
+        border-right: 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        overflow-x: auto;
+    }
+
+    .brand,
+    .side-caption,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .side-link {
+        height: 54px;
+        min-width: 62px;
+        padding: 5px 7px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .side-link > span {
+        font-size: 16px;
+    }
+
+    .main-area {
+        margin-left: 0;
+        padding-bottom: 66px;
+    }
+
+    .topbar {
+        height: 72px;
+        padding: 11px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 17px;
+    }
+
+    .topbar .eyebrow {
+        font-size: 8px;
+    }
+
+    .location-chip {
+        display: none;
+    }
+
+    .profile-chip {
+        font-size: 0;
+    }
+
+    .page-content {
+        padding: 18px 14px 30px;
+    }
+
+    .welcome-banner {
+        padding: 25px 22px;
+        min-height: 210px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 22px;
+    }
+
+    .banner-art {
+        right: -90px;
+        opacity: .35;
+    }
+
+    .stats-grid {
+        gap: 8px;
+        margin: 12px 0 22px;
+    }
+
+    .stat-card {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .stat-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 15px;
+    }
+
+    .stat-card strong {
+        font-size: 14px;
+    }
+
+    .stat-card small {
+        font-size: 8px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .service-card {
+        padding: 12px;
+        min-height: 150px;
+        display: block;
+    }
+
+    .service-icon {
+        margin-bottom: 8px;
+        width: 33px;
+        height: 33px;
+    }
+
+    .service-copy > b {
+        font-size: 12px;
+    }
+
+    .service-copy p {
+        font-size: 9px;
+    }
+
+    .two-col,
+    .ai-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lower-grid {
+        gap: 9px;
+    }
+
+    .page-intro {
+        display: block;
+    }
+
+    .page-intro h2 {
+        font-size: 20px;
+    }
+
+    .page-intro > span,
+    .page-intro > .status-pill {
+        margin-top: 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+    }
+
+    .form-panel,
+    .panel-card {
+        padding: 15px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .forecast-card {
+        padding: 10px 4px;
+    }
+
+    .scheme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compare-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .weather-hero {
+        padding: 20px;
+    }
+
+    .weather-temp {
+        font-size: 53px;
+    }
+
+    .weather-symbol {
+        font-size: 57px;
+        padding: 0;
+    }
+
+    .market-links {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-bar input {
+        min-width: 0;
+    }
+
+    .search-bar .btn-primary {
+        width: 100%;
+    }
+
+    .search-bar select {
+        width: 100%;
+    }
+
+    .app-footer {
+        padding: 14px;
+        font-size: 9px;
+    }
+
+    .footer-note {
+        float: none;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .welcome-actions {
+        flex-wrap: wrap;
+    }
+
+    .timeline-head {
+        display: block;
+    }
+
+    .timeline-head span {
+        display: block;
+        margin-top: 3px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-form {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   33. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 420px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .service-card {
+        min-height: 160px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .weather-metrics {
+        gap: 17px;
+    }
+
+    .welcome-banner p {
+        max-width: 220px;
+    }
+
+    .top-actions {
+        gap: 6px;
+    }
+}
+
+/* =========================================
+   34. ADDITIONAL HISTORY RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+    .history-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================
+   35. ADDITIONAL FEATURE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+    .symptom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   36. LOGIN PAGE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        min-height: 370px;
+        padding: 25px 7%;
+    }
+
+    .login-message {
+        padding: 40px 0 80px;
+        margin: 20px 0;
+    }
+
+    .login-message h1 {
+        font-size: 35px;
+    }
+
+    .login-landscape {
+        height: 130px;
+    }
+
+    .login-foot {
+        display: none;
+    }
+
+    .login-form-side {
+        padding: 28px 18px 40px;
+    }
+
+    .language-top {
+        margin-bottom: 20px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+
+    .voice-orbit {
+        width: 150px;
+        margin-right: 0;
+    }
+
+    .voice-first-home {
+        padding: 25px 23px;
+    }
+
+    .voice-first-home h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   37. VOICE FEATURES ON MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .voice-orbit {
+        display: none;
+    }
+
+    .voice-first-home {
+        min-height: 250px;
+        padding: 23px 19px;
+    }
+
+    .voice-home-actions {
+        gap: 7px;
+    }
+
+    .voice-home-mic,
+    .voice-home-speak,
+    .voice-home-type {
+        font-size: 10px;
+        padding: 9px 10px;
+    }
+
+    .top-actions .language-picker {
+        padding: 2px 4px;
+    }
+
+    .top-actions .language-picker select {
+        max-width: 75px;
+        font-size: 10px;
+    }
+
+    .topbar {
+        gap: 5px;
+    }
+
+    .top-actions {
+        gap: 5px;
+    }
+
+    .voice-chat-banner {
+        padding: 12px;
+    }
+
+    .voice-chat-banner b {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   38. KRISHICONNECT MAIN SIDEBAR LOGO
+========================================= */
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.brand {
+    gap: 10px;
+    align-items: center;
+}
+
+
+/* dashboard icon sizing */
+.service-icon.text-symbol-icon {
+  background: #ffffff !important;
+  color: #145c38 !important;
+  border: 1px solid #145c38 !important;
+
+  font-family: Arial, sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1;
+  padding: 0;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   39. MOBILE NAVIGATION AND RESPONSIVE DESIGN
+========================================= */
+
+/* Hide mobile navigation on desktop */
+
+.mobile-nav,
+.mobile-menu-layer {
+    display: none;
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 760px) {
+
+    .app-shell {
+        --mobile-nav-height: 72px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-area {
+        margin-left: 0;
+        min-width: 0;
+        padding-bottom: calc(
+            var(--mobile-nav-height) +
+            env(safe-area-inset-bottom, 0px) + 12px
+        );
+    }
+
+    /* Mobile bottom navigation */
+
+    .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 80;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, .07);
+        padding: 7px 8px calc(
+            7px + env(safe-area-inset-bottom, 0px)
+        );
+        gap: 3px;
+    }
+
+    .mobile-nav-item {
+        min-width: 0;
+        min-height: 58px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        color: var(--muted);
+        padding: 4px 2px;
+    }
+
+    .mobile-nav-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 29px;
+        font: 700 23px/1 Arial, sans-serif;
+        border-radius: 12px;
+    }
+
+    .mobile-nav-label {
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-nav-item.active {
+        color: var(--green);
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon {
+        background: var(--green-soft);
+    }
+
+    /* More menu overlay */
+
+    .mobile-menu-layer {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 79;
+    }
+
+    .mobile-menu-backdrop {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        border: 0;
+        background: rgba(0, 0, 0, .45);
+    }
+
+    /* More menu bottom sheet */
+
+    .mobile-more-menu {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(
+            var(--mobile-nav-height) +
+            env(safe-area-inset-bottom, 0px)
+        );
+
+        max-height: calc(100vh - 100px);
+        max-height: calc(
+            100dvh - 100px -
+            env(safe-area-inset-bottom, 0px)
+        );
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 26px 26px 0 0;
+        padding: 12px 16px 22px;
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, .15);
+        animation: mobile-sheet-in .22s ease-out;
+    }
+
+    .mobile-menu-handle {
+        width: 38px;
+        height: 4px;
+        background: var(--muted);
+        opacity: .45;
+        border-radius: 8px;
+        margin: 0 auto 16px;
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .mobile-menu-header h2 {
+        font: 800 21px Manrope, sans-serif;
+        margin: 4px 0 0;
+    }
+
+    .mobile-menu-close {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 25px;
+    }
+
+    /* More menu service cards */
+
+    .mobile-more-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .mobile-more-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-width: 0;
+        min-height: 96px;
+        padding: 10px 5px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-more-icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--green-soft);
+        color: var(--green);
+        font: 700 23px/1 Arial, sans-serif;
+    }
+
+    .mobile-more-item.active {
+        border-color: var(--green);
+        color: var(--green);
+        background: var(--green-soft);
+    }
+
+    /* Mobile logout */
+
+    .mobile-logout {
+        width: 100%;
+        min-height: 46px;
+        margin-top: 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .mobile-nav-item:focus-visible,
+    .mobile-more-item:focus-visible,
+    .mobile-menu-close:focus-visible,
+    .mobile-logout:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: -2px;
+    }
+
+    /* Mobile header */
+
+    .topbar {
+        height: auto;
+        min-height: 72px;
+        padding: 12px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .topbar > div {
+        min-width: 0;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .top-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Page content */
+
+    .page-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .page-content img {
+        max-width: 100%;
+    }
+
+    /* Responsive grids */
+
+    .stats-grid,
+    .service-grid,
+    .history-grid,
+    .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col,
+    .ai-layout,
+    .scheme-grid,
+    .soil-library-grid,
+    .market-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Prevent card overflow */
+
+    .panel-card,
+    .stat-card,
+    .service-card,
+    .chat-card,
+    .timeline-body,
+    .service-copy,
+    .stat-card > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dashboard service cards */
+
+    .service-card {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        min-height: 150px;
+    }
+
+    .service-copy p {
+        font-size: 12px;
+    }
+
+    .stat-card {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .stat-card strong {
+        white-space: normal;
+        font-size: 15px;
+    }
+
+    .page-intro,
+    .panel-head,
+    .section-heading,
+    .market-result-head {
+        flex-wrap: wrap;
+    }
+
+    /* Responsive forms */
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field input,
+    .field select,
+    .chat-compose input,
+    .search-bar input,
+    .search-bar select {
+        font-size: 16px;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .upload-control input {
+        max-width: 100%;
+    }
+
+    /* Market table horizontal scrolling */
+
+    .market-table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Farmer AI chat */
+
+    .compose-row input {
+        min-width: 0;
+        width: 0;
+    }
+
+    .attach-button,
+    .mic-button,
+    .send-button {
+        flex-shrink: 0;
+        width: 40px;
+        height: 44px;
+    }
+
+    .bubble {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-image {
+        max-width: 100%;
+    }
+
+    .welcome-actions,
+    .voice-home-actions,
+    .weather-metrics {
+        flex-wrap: wrap;
+    }
+
+    /* Mobile notifications */
+
+    .toast-note {
+        bottom: calc(
+            var(--mobile-nav-height) +
+            env(safe-area-inset-bottom, 0px) + 14px
+        );
+        left: 14px;
+        right: 14px;
+        z-index: 99;
+    }
+
+    /* Mobile footer */
+
+    .app-footer {
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-note {
+        float: none;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* Login responsiveness */
+
+    .login-card,
+    .login-form-side {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   40. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 420px) {
+
+    .form-grid,
+    .symptom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel-card,
+    .form-panel {
+        padding: 14px;
+    }
+
+    .stats-grid,
+    .service-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mobile-more-item {
+        font-size: 11px;
+    }
+
+    .topbar .eyebrow {
+        font-size: 8px;
+        letter-spacing: .6px;
+    }
+
+    .weather-symbol {
+        font-size: 48px;
+        padding: 0 8px;
+    }
+
+    .weather-temp {
+        font-size: 48px;
+    }
+
+    .chat-compose {
+        padding: 10px;
+    }
+
+    .compose-row {
+        gap: 4px;
+    }
+}
+
+/* =========================================
+   41. EXTRA SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 340px) {
+
+    .service-grid,
+    .history-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobile-more-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mobile-nav-label {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   42. MOBILE MENU ANIMATION
+========================================= */
+
+@keyframes mobile-sheet-in {
+
+    from {
+        transform: translateY(24px);
+        opacity: .5;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobile-more-menu {
+        animation: none;
+    }
+}
