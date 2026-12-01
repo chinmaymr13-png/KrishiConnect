@@ -55,32 +55,206 @@ Object.assign(translations.hi, {
  'Logout':'लॉगआउट','KRISHICONNECT / FARMER WORKSPACE':'कृषि कनेक्ट / किसान कार्यक्षेत्र','© 2026 KrishiConnect':'© 2026 कृषि कनेक्ट','Connecting Farmers. Empowering Agriculture.':'किसानों को जोड़ना। कृषि को सशक्त बनाना।','Frontend-only application · Browser data stays on this device':'केवल फ्रंटएंड ऐप · ब्राउज़र डेटा इसी डिवाइस पर रहता है','Explore':'खोलें','Sown':'बोया गया','Harvest estimate':'कटाई का अनुमान','day planning cycle':'दिन की योजना अवधि','crop timeline':'फसल समयरेखा','Crop schedules are generic planning prompts, not agronomic prescriptions. Follow local agricultural university/KVK advice for variety-specific irrigation and fertilizer rates.':'फसल समय-सारणी सामान्य योजना संकेत हैं, कृषि निर्देश नहीं। किस्म के अनुसार सिंचाई और खाद की मात्रा के लिए स्थानीय कृषि विश्वविद्यालय/KVK की सलाह लें।','Talk to Farmer AI →':'किसान AI से बात करें →','Your crop plans':'आपकी फसल योजनाएँ','Soil report saved · pH':'मिट्टी रिपोर्ट सहेजी गई · pH','Attach crop photograph':'फसल की फोटो जोड़ें','Reset':'रीसेट करें','possible causes to investigate':'जाँचने योग्य संभावित कारण','Voice-first frontend assistant · Live AI connection comes later':'आवाज़ आधारित फ्रंटएंड सहायक · लाइव AI बाद में जुड़ेगा','seed reference':'बीज संदर्भ मात्रा','CONNECTING FARMERS · EMPOWERING AGRICULTURE':'किसानों को जोड़ना · कृषि को सशक्त बनाना','KrishiConnect · A farming companion you can simply talk to':'कृषि कनेक्ट · खेती का साथी जिससे आप बात कर सकते हैं','KRISHICONNECT / FARMER ACCESS':'कृषि कनेक्ट / किसान प्रवेश','SOIL GUIDE':'मिट्टी मार्गदर्शिका','Clay':'चिकनी मिट्टी','These are not yield or profitability predictions. Check the local season, irrigation, seed availability, pest history and market conditions before deciding.':'ये उपज या मुनाफे के पूर्वानुमान नहीं हैं। फैसला लेने से पहले स्थानीय मौसम, सिंचाई, बीज उपलब्धता, कीट इतिहास और बाज़ार की स्थिति जाँचें।','Saved soil report':'सहेजी गई मिट्टी रिपोर्ट','Feels like current model output · Updated':'वर्तमान मॉडल के अनुसार · अपडेट किया गया','km/h':'किमी/घंटा','LAST 30 DAYS · HISTORICAL':'पिछले 30 दिन · ऐतिहासिक','CROP HEALTH':'फसल स्वास्थ्य','SOIL':'मिट्टी','↪ Logout':'↪ लॉगआउट','Crop plan created and saved.':'फसल योजना बनाई और सहेजी गई।','Farm activity saved.':'खेत की गतिविधि सहेजी गई।','Farm profile updated.':'खेत की प्रोफ़ाइल अपडेट हुई।','Soil report saved on this device.':'मिट्टी रिपोर्ट इस डिवाइस पर सहेजी गई।','Please choose an image smaller than 5 MB.':'कृपया 5 MB से छोटी फोटो चुनें।','Enter the crop and at least one symptom.':'फसल का नाम और कम से कम एक लक्षण दर्ज करें।','Soil pH is required':'मिट्टी का pH आवश्यक है।','🎙️ VOICE-FIRST FARMING COMPANION':'🎙️ आवाज़ आधारित खेती सहायक','Your soil report':'आपकी मिट्टी रिपोर्ट','GUIDED OBSERVATIONS':'मार्गदर्शित अवलोकन','· possible causes to investigate':'· जाँचने योग्य संभावित कारण','📷 Attach crop photograph':'📷 फसल की फोटो जोड़ें','🌱 Seeds / planting material':'🌱 बीज / रोपण सामग्री','🧪 Fertilizers':'🧪 खाद','🛡️ Crop protection':'🛡️ फसल सुरक्षा','📎 Attach soil report (PDF or image)':'📎 मिट्टी रिपोर्ट जोड़ें (PDF या फोटो)'
 });
 
-export function translateText(text, lang='en') {
-  if (!text) return text;
-  const clean = text.replace(/\s+/g, ' ').trim();
-  let source = clean;
-  for (const dict of Object.values(translations)) {
-    const found = Object.keys(dict).find(key => dict[key] === clean);
-    if (found) { source = found; break; }
-  }
-  if (lang === 'en') return source !== clean ? text.replace(clean, source) : text;
-  const target = (translations[lang] || {})[source];
-  return target ? text.replace(clean, target) : text;
+
+// ========================================
+// IMPROVED TRANSLATION ENGINE
+// ========================================
+
+const originalTextCache = new WeakMap();
+const originalAttributeCache = new WeakMap();
+
+const reverseTranslations = new Map();
+
+function normalizeText(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-export function applyTranslations(root, lang='en') {
-  if (!root) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const nodes=[];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(node => {
-    const original=node.nodeValue;
-    const translated=translateText(original,lang);
-    if(translated!==original) node.nodeValue=translated;
+// Build reverse translation lookup
+Object.values(translations).forEach(dictionary => {
+  Object.entries(dictionary).forEach(([english, translated]) => {
+    const key = normalizeText(translated);
+
+    if (!reverseTranslations.has(key)) {
+      reverseTranslations.set(key, english);
+    }
   });
-  root.querySelectorAll?.('input[placeholder],textarea[placeholder],button[title],[aria-label]').forEach(el=>{
-    ['placeholder','title','aria-label'].forEach(attr=>{
-      const val=el.getAttribute(attr); if(val){const next=translateText(val,lang);if(next!==val)el.setAttribute(attr,next);}
-    });
+});
+
+// Additional mobile navigation translations
+Object.assign(translations.kn, {
+  "Home": "ಮುಖಪುಟ",
+  "AI": "AI ಸಹಾಯಕ",
+  "Soil": "ಮಣ್ಣು",
+  "Crops": "ಬೆಳೆಗಳು",
+  "More": "ಇನ್ನಷ್ಟು",
+  "More Services": "ಹೆಚ್ಚಿನ ಸೇವೆಗಳು",
+  "Close menu": "ಮೆನು ಮುಚ್ಚಿ",
+  "Mobile navigation": "ಮೊಬೈಲ್ ಸಂಚರಣೆ",
+  "Choose language": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "Unknown": "ತಿಳಿದಿಲ್ಲ",
+  "Farmer": "ರೈತ",
+  "Add your location": "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಸೇರಿಸಿ"
+});
+
+Object.assign(translations.hi, {
+  "Home": "मुखपृष्ठ",
+  "AI": "AI सहायक",
+  "Soil": "मिट्टी",
+  "Crops": "फसलें",
+  "More": "और",
+  "More Services": "अधिक सेवाएँ",
+  "Close menu": "मेनू बंद करें",
+  "Mobile navigation": "मोबाइल नेविगेशन",
+  "Choose language": "भाषा चुनें",
+  "Unknown": "अज्ञात",
+  "Farmer": "किसान",
+  "Add your location": "अपना स्थान जोड़ें"
+});
+
+// Translate individual text
+export function translateText(text, lang = "en") {
+  if (typeof text !== "string" || !text.trim()) {
+    return text;
+  }
+
+  const clean = normalizeText(text);
+
+  const source =
+    reverseTranslations.get(clean) || clean;
+
+  const target =
+    lang === "en"
+      ? source
+      : translations[lang]?.[source] || source;
+
+  if (target === clean) {
+    return text;
+  }
+
+  const leadingSpace = text.match(/^\s*/)?.[0] || "";
+  const trailingSpace = text.match(/\s*$/)?.[0] || "";
+
+  return leadingSpace + target + trailingSpace;
+}
+
+// Identify content that must not be modified
+function shouldSkip(element) {
+  if (!element) return true;
+
+  return Boolean(
+    element.closest(`
+      script,
+      style,
+      code,
+      pre,
+      [contenteditable="true"],
+      [data-no-translate],
+      [data-ai-content],
+      [translate="no"]
+    `)
+  );
+}
+
+// Translate page content
+export function applyTranslations(
+  root,
+  lang = "en"
+) {
+  if (!root) return;
+
+  const walker = document.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT
+  );
+
+  const nodes = [];
+
+  while (walker.nextNode()) {
+    nodes.push(walker.currentNode);
+  }
+
+  nodes.forEach(node => {
+    if (shouldSkip(node.parentElement)) {
+      return;
+    }
+
+    const current = node.nodeValue;
+
+    if (!current || !current.trim()) {
+      return;
+    }
+
+    let cached = originalTextCache.get(node);
+
+    // Detect new content rendered by React
+    if (!cached || current !== cached.last) {
+      cached = {
+        original: current,
+        last: current
+      };
+    }
+
+    const translated = translateText(
+      cached.original,
+      lang
+    );
+
+    cached.last = translated;
+
+    originalTextCache.set(node, cached);
+
+    if (current !== translated) {
+      node.nodeValue = translated;
+    }
+  });
+
+  // Translate placeholders and accessibility labels
+  const elements = root.querySelectorAll?.(
+    "[placeholder], [title], [aria-label]"
+  ) || [];
+
+  elements.forEach(element => {
+    if (shouldSkip(element)) {
+      return;
+    }
+
+    const cached =
+      originalAttributeCache.get(element) || {};
+
+    ["placeholder", "title", "aria-label"]
+      .forEach(attribute => {
+        const current =
+          element.getAttribute(attribute);
+
+        if (!current) return;
+
+        let entry = cached[attribute];
+
+        if (!entry || current !== entry.last) {
+          entry = {
+            original: current,
+            last: current
+          };
+        }
+
+        const translated = translateText(
+          entry.original,
+          lang
+        );
+
+        entry.last = translated;
+        cached[attribute] = entry;
+
+        if (current !== translated) {
+          element.setAttribute(
+            attribute,
+            translated
+          );
+        }
+      });
+
+    originalAttributeCache.set(element, cached);
   });
 }

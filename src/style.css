@@ -1932,39 +1932,16 @@ a {
 }
 
 /* =========================================
-   26. LOGIN PAGE
+   26. LOGIN PAGE BASE STYLES
 ========================================= */
 
-.login-screen {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1.02fr .98fr;
-    background: #f5f7f3;
-    color: #20352b;
-}
-
 .login-visual {
-    min-height: 100vh;
     position: relative;
-    overflow: hidden;
-    padding: 38px 6.5%;
-    background: linear-gradient(145deg, #123e2b, #1e6842 58%, #367d4d);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
 }
 
 .login-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     position: relative;
     z-index: 2;
-}
-
-.login-brand .brand-mark {
-    background: #f3d28f;
-    color: #214d34;
 }
 
 .login-brand b,
@@ -1977,124 +1954,33 @@ a {
 }
 
 .login-brand small {
-    font-size: 8px;
     letter-spacing: 1.1px;
-    color: #c7dfce;
     margin-top: 4px;
 }
 
 .login-message {
     position: relative;
     z-index: 2;
-    margin: auto 0;
-    max-width: 590px;
-    padding: 55px 0 110px;
-}
-
-.login-kicker {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    font-weight: 800;
-    color: #d9e9bd;
 }
 
 .login-message h1 {
     font: 800 clamp(34px, 4vw, 58px)/1.1 Manrope;
-    letter-spacing: -1.7px;
-    margin: 20px 0 17px;
     max-width: 570px;
 }
 
 .login-message > p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #d8e8dd;
     max-width: 490px;
-}
-
-.login-benefits {
-    display: grid;
-    gap: 14px;
-    margin-top: 34px;
-}
-
-.login-benefits div {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    font-size: 13px;
-    color: #f2f7f1;
 }
 
 .login-benefits div:first-letter {
     font-size: 21px;
 }
 
-.login-landscape {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 235px;
-    overflow: hidden;
-    background: linear-gradient(180deg, transparent, rgba(8,35,23,.25));
-}
-
-.login-sun {
-    position: absolute;
-    right: 20%;
-    top: 10px;
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    background: #f2d58d;
-    box-shadow: 0 0 55px rgba(242,213,141,.28);
-}
-
-.login-hill {
-    position: absolute;
-    bottom: -110px;
-    border-radius: 50% 50% 0 0;
-}
-
-.login-hill.h1 {
-    height: 220px;
-    width: 85%;
-    left: -10%;
-    background: #559365;
-}
-
-.login-hill.h2 {
-    height: 185px;
-    width: 85%;
-    right: -13%;
-    background: #39784e;
-}
-
-.login-field-lines {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 85px;
-    background: repeating-linear-gradient(
-        174deg,
-        transparent 0 13px,
-        rgba(231,239,197,.17) 14px 16px
-    );
-}
-
 .login-foot {
-    position: absolute;
-    bottom: 22px;
-    left: 6.5%;
     z-index: 2;
-    font-size: 9px;
-    color: #d5e6d8;
 }
 
 .login-form-side {
-    padding: 34px clamp(24px, 6vw, 90px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2106,9 +1992,6 @@ a {
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
-    margin-bottom: 35px;
-    font-size: 11px;
-    color: #617368;
 }
 
 .language-top select,
@@ -2121,33 +2004,15 @@ a {
     font-weight: 700;
 }
 
-.login-card {
-    width: min(440px, 100%);
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid #e3ebe3;
-    border-radius: 22px;
-    padding: 32px;
-    box-shadow: 0 18px 55px rgba(25,62,39,.09);
-}
-
 .login-card-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 14px;
-    background: #e7f3e9;
     display: grid;
     place-items: center;
-    font-size: 23px;
     margin-bottom: 19px;
 }
 
 .login-tabs {
     display: flex;
     gap: 6px;
-    padding: 4px;
-    background: #f2f6f1;
-    border-radius: 10px;
     margin-bottom: 25px;
 }
 
@@ -2156,74 +2021,43 @@ a {
     border: 0;
     background: transparent;
     padding: 10px;
-    border-radius: 8px;
-    color: #6d7b72;
-    font-size: 12px;
     font-weight: 800;
 }
 
 .login-tabs button.selected {
-    background: #fff;
-    color: #216b45;
     box-shadow: 0 2px 7px rgba(20,50,30,.08);
 }
 
 .login-eyebrow {
     font-size: 9px;
     letter-spacing: 1.4px;
-    color: #829187;
     font-weight: 800;
 }
 
 .login-card h2 {
     font: 800 25px Manrope;
     margin: 8px 0 7px;
-    color: #20352b;
 }
 
 .login-subtitle {
-    font-size: 11px;
-    line-height: 1.6;
-    color: #7b8b80;
     margin: 0 0 20px;
 }
 
 .login-card label {
     display: block;
-    font-size: 11px;
-    font-weight: 700;
-    color: #40584a;
     margin: 13px 0;
 }
 
 .login-card input {
     display: block;
-    width: 100%;
     margin-top: 7px;
-    padding: 12px 13px;
-    border: 1px solid #dfe8df;
-    border-radius: 9px;
-    background: #fbfdfb;
     outline: none;
-    font-size: 12px;
-    color: #20352b;
-}
-
-.login-card input:focus {
-    border-color: #6ba77b;
-    box-shadow: 0 0 0 3px rgba(69,139,89,.1);
 }
 
 .login-submit {
     width: 100%;
     margin-top: 12px;
-    border: 0;
-    border-radius: 10px;
     padding: 14px 16px;
-    background: #1f7049;
-    color: white;
-    font-size: 12px;
-    font-weight: 800;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2235,25 +2069,16 @@ a {
 
 .login-switch {
     text-align: center;
-    font-size: 10px;
-    color: #75857a;
     margin: 18px 0;
 }
 
 .login-switch button {
     border: 0;
     background: none;
-    color: #1f7049;
     font-weight: 800;
 }
 
 .login-demo-note {
-    font-size: 9px;
-    line-height: 1.5;
-    color: #8a978e;
-    background: #f6f8f5;
-    padding: 10px;
-    border-radius: 8px;
     margin: 0;
 }
 
@@ -2896,11 +2721,7 @@ a {
         font-size: 35px;
     }
 
-    .login-landscape {
-        height: 130px;
-    }
-
-    .login-foot {
+.login-foot {
         display: none;
     }
 
@@ -3538,5 +3359,756 @@ a {
 
     .mobile-more-menu {
         animation: none;
+    }
+}
+
+/* =========================================
+   43. IMPROVED TEXT READABILITY
+========================================= */
+
+body {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Main headings */
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.page-intro h2 {
+    font-size: 30px;
+}
+
+.welcome-banner h2 {
+    font-size: 32px;
+}
+
+.section-heading h3,
+.panel-head h3 {
+    font-size: 21px;
+}
+
+.page-intro p,
+.welcome-banner p {
+    font-size: 16px;
+}
+
+/* Sidebar */
+
+.side-link {
+    font-size: 15px;
+    min-height: 45px;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.sidebar {
+    overflow-y: auto;
+}
+
+.brand b {
+    font-size: 19px;
+}
+
+.brand small,
+.side-caption,
+.eyebrow {
+    font-size: 11px;
+}
+
+.farmer-mini b {
+    font-size: 15px;
+}
+
+.farmer-mini small,
+.theme-switch,
+.side-foot {
+    font-size: 13px;
+}
+
+/* Dashboard */
+
+.service-copy > b {
+    font-size: 18px;
+}
+
+.service-copy p {
+    font-size: 15px;
+}
+
+.service-tag {
+    font-size: 11px;
+}
+
+.service-arrow {
+    font-size: 13px;
+}
+
+.stat-card strong {
+    font-size: 21px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.stat-card span,
+.stat-card small {
+    font-size: 13px;
+}
+
+.active-plan b,
+.soil-summary b {
+    font-size: 16px;
+}
+
+.active-plan p,
+.soil-summary p {
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-outline,
+.btn-ghost,
+.text-button {
+    font-size: 15px;
+}
+
+/* Forms */
+
+.field > span,
+.form-label {
+    font-size: 14px;
+}
+
+.field input,
+.field select,
+.search-bar input,
+.search-bar select,
+.chat-compose input {
+    font-size: 16px;
+    min-height: 44px;
+}
+
+textarea {
+    font-size: 16px;
+}
+
+.form-section-title h3 {
+    font-size: 19px;
+}
+
+.form-section-title p {
+    font-size: 14px;
+}
+
+/* Reports and supporting information */
+
+.result-panel h4 {
+    font-size: 17px;
+}
+
+.result-list,
+.notice-card,
+.notice-inline,
+.small-text,
+.empty-state p {
+    font-size: 14px;
+}
+
+.tag,
+.status-pill,
+.count-pill {
+    font-size: 12px;
+}
+
+/* Crop Health */
+
+.duration-note,
+.check-item,
+.plan-list-item p,
+.timeline-body p,
+.timeline-body li,
+.activity-row p {
+    font-size: 14px;
+}
+
+.duration-note b,
+.plan-list-item b,
+.timeline-head b,
+.activity-row b {
+    font-size: 16px;
+}
+
+.duration-note small,
+.timeline-head span {
+    font-size: 12px;
+}
+
+/* Farmer AI */
+
+.bubble {
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.chat-top b {
+    font-size: 16px;
+}
+
+.chat-top small,
+.chat-lang,
+.compose-note,
+.speak-button {
+    font-size: 12px;
+}
+
+.prompt-chip {
+    font-size: 14px;
+}
+
+.ai-aside h3 {
+    font-size: 18px;
+}
+
+.ai-aside .notice-card {
+    font-size: 14px;
+}
+
+/* Weather */
+
+.weather-place,
+.weather-hero p,
+.weather-advice {
+    font-size: 15px;
+}
+
+.weather-hero b,
+.weather-metrics b {
+    font-size: 17px;
+}
+
+.weather-metrics span {
+    font-size: 13px;
+}
+
+.forecast-card > b,
+.forecast-card strong {
+    font-size: 14px;
+}
+
+.forecast-card small,
+.forecast-card em {
+    font-size: 12px;
+}
+
+/* Market */
+
+.market-table,
+.market-table th {
+    font-size: 14px;
+}
+
+.market-source-card b {
+    font-size: 17px;
+}
+
+.market-source-card p,
+.compare-grid p {
+    font-size: 14px;
+}
+
+.market-source-card small,
+.compare-grid b {
+    font-size: 13px;
+}
+
+/* Government Schemes and Soil Library */
+
+.scheme-card h3,
+.soil-type-card h3 {
+    font-size: 18px;
+}
+
+.scheme-card p,
+.soil-type-card p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Profile and notifications */
+
+.profile-head h3 {
+    font-size: 20px;
+}
+
+.profile-head p,
+.toast-note,
+.history-card small {
+    font-size: 14px;
+}
+
+.upload-control,
+.upload-control input,
+.upload-control small {
+    font-size: 14px;
+}
+
+.app-footer {
+    font-size: 12px;
+}
+
+/* Mobile typography */
+
+@media (max-width: 760px) {
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .page-intro h2 {
+        font-size: 25px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 26px;
+    }
+
+    .service-copy > b {
+        font-size: 16px;
+    }
+
+    .service-copy p {
+        font-size: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 18px;
+    }
+
+    .mobile-nav-label {
+        font-size: 12px;
+    }
+
+    .mobile-more-item {
+        font-size: 13px;
+    }
+
+    .bubble {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .topbar .eyebrow {
+        font-size: 10px;
+    }
+
+    .mobile-nav-label {
+        font-size: 11px;
+    }
+
+    .mobile-more-item {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   ANIMATED FARMER LOGIN PAGE
+========================================= */
+
+.login-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Left visual section */
+
+.login-screen .login-visual {
+    min-height: 100vh;
+    padding: 30px clamp(24px, 4vw, 60px);
+    background: linear-gradient(
+        145deg,
+        #103d27,
+        #205e38,
+        #34794a
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* KrishiConnect branding */
+
+.login-screen .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.login-brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 3px;
+    flex-shrink: 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.login-screen .login-brand b {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.login-screen .login-brand small {
+    font-size: 10px;
+    color: #d8e9d7;
+    line-height: 1.6;
+}
+
+/* Farmer animation */
+
+.login-farmer-animation {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 2px solid rgba(255,255,255,.25);
+
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+}
+
+.login-farmer-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Welcome message */
+
+.login-screen .login-message {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+}
+
+.login-screen .login-kicker {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    padding: 8px 14px;
+    border-radius: 30px;
+    color: #f4d58a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.login-screen .login-message h1 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    color: #ffffff;
+    margin: 16px 0 12px;
+}
+
+.login-screen .login-message > p {
+    color: #e3efdf;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Feature highlights */
+
+.login-screen .login-benefits {
+    display: grid;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.login-screen .login-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 11px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.login-screen .login-foot {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    color: #cfe3ce;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Right login section */
+
+.login-screen .login-form-side {
+    background:
+        radial-gradient(
+            circle at top right,
+            var(--green-soft),
+            transparent 50%
+        ),
+        var(--bg);
+
+    padding: 30px clamp(24px, 5vw, 75px);
+    min-width: 0;
+}
+
+.login-screen .language-top {
+    color: var(--text);
+    font-size: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.login-screen .language-top select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-height: 44px;
+}
+
+/* Login card */
+
+.login-screen .login-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: clamp(24px, 3vw, 38px);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 15px 50px rgba(20,65,39,.12);
+}
+
+.login-screen .login-card-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 30px;
+    border-radius: 18px;
+    background: var(--green-soft);
+}
+
+.login-screen .login-tabs {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.login-screen .login-tabs button {
+    color: var(--muted);
+    min-height: 44px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+.login-screen .login-tabs button.selected {
+    background: #21643d;
+    color: #ffffff;
+}
+
+.login-screen .login-eyebrow {
+    color: var(--green);
+}
+
+.login-screen .login-card h2 {
+    color: var(--text);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.login-screen .login-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.login-screen .login-card label {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.login-screen .login-card input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.login-screen .login-card input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(48,130,76,.12);
+}
+
+.login-screen .login-submit {
+    min-height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #21643d,
+        #398454
+    );
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    transition: transform .2s;
+}
+
+.login-screen .login-submit:hover {
+    transform: translateY(-2px);
+}
+
+.login-screen .login-switch {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.login-screen .login-switch button {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.login-screen .login-demo-note {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Tablet and mobile responsiveness */
+
+@media (max-width: 900px) {
+
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-screen .login-visual {
+        min-height: auto;
+        padding: 24px;
+        gap: 18px;
+    }
+
+    .login-brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .login-screen .login-brand b {
+        font-size: 22px;
+    }
+
+    .login-farmer-animation {
+        max-width: 650px;
+        margin: 0 auto;
+        border-radius: 16px;
+    }
+
+    .login-screen .login-message h1 {
+        font-size: 30px;
+    }
+
+    .login-screen .login-benefits {
+        display: none;
+    }
+
+    .login-screen .login-foot {
+        display: none;
+    }
+
+    .login-screen .login-form-side {
+        padding: 25px 20px 40px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .login-screen .login-visual {
+        padding: 18px;
+    }
+
+    .login-screen .login-message h1 {
+        font-size: 25px;
+    }
+
+    .login-screen .login-brand small {
+        font-size: 8px;
+    }
+
+    .login-screen .login-card {
+        padding: 22px;
+    }
+
+    .login-screen .login-card h2 {
+        font-size: 25px;
+    }
+
+    .login-screen .login-tabs button {
+        font-size: 13px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-farmer-video {
+        display: none;
+    }
+
+    .login-screen .login-submit {
+        transition: none;
+    }
+
+    .login-screen .login-submit:hover {
+        transform: none;
     }
 }

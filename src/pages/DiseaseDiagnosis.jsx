@@ -1,597 +1,1558 @@
 
-import React, { useState } from 'react';
-import { PageIntro, Field } from '../components/Shared';
+import React, {
+  useState,
+  useEffect,
+  useRef
+} from "react";
+
+import {
+  PageIntro,
+  Field
+} from "../components/Shared";
+
+import {
+  diagnoseCropDisease,
+  translateDiseaseReport
+} from "../gemini";
+
+
+// ========================================
+// LANGUAGE TRANSLATIONS
+// ========================================
 
 const translations = {
   en: {
-    kicker: 'CROP PROTECTION',
-    title: 'Disease & symptom checker',
-    desc: 'Record symptoms and attach a crop photo to organise a guided field inspection.',
-    status: 'Browser-based assessment',
-    important: 'Important limitation:',
-    limitation: "This frontend does not run KrushiConnect's AI image-diagnosis model. This tool is a symptom checklist, not an AI diagnosis. It cannot identify a pathogen from a photo or prescribe treatment. Confirm suspected disease with a KVK, agriculture officer or qualified plant-health expert.",
-    newCase: 'NEW CASE',
-    describe: 'Describe the affected crop',
-    crop: 'Crop name',
-    cropPlaceholder: 'e.g. Tomato, Ragi, Paddy',
-    stage: 'Growth stage',
-    district: 'District / location',
-    districtPlaceholder: 'District',
-    symptoms: 'Select visible symptoms',
-    observations: 'Additional observations',
-    observationsPlaceholder: 'When did it start? Which leaves or plant parts are affected? Is it spreading? Recent rain or spraying?',
-    attach: 'Attach crop photograph',
-    photoNote: 'Photo is kept for this session only; it is not analysed by a vision model.',
-    selected: 'Selected:',
-    checklist: 'FIELD CHECKLIST',
-    observe: 'What to observe',
+    kicker: "AI-POWERED CROP PROTECTION",
+    title: "Disease Diagnosis",
+    desc: "Upload a crop photograph and get AI-powered crop health insights.",
+    status: "AI Vision Analysis",
+    important: "Important:",
+    limitation: "AI findings are preliminary. Confirm suspected diseases with a KVK or agricultural expert before applying treatments.",
+    newCase: "NEW DIAGNOSIS",
+    describe: "Tell us about your crop",
+    crop: "Crop name",
+    cropPlaceholder: "e.g. Tomato, Paddy, Arecanut",
+    stage: "Growth stage",
+    district: "District / Location",
+    districtPlaceholder: "Enter your district",
+    symptoms: "Visible symptoms (optional with photo)",
+    observations: "Additional observations",
+    observationsPlaceholder: "Describe when the problem started and whether it is spreading...",
+    attach: "Upload crop photograph",
+    camera: "Take a photograph",
+    photoNote: "JPG, PNG or WebP · Maximum 5 MB",
+    privacy: "Your photograph and crop details will be sent to Gemini for analysis.",
+    selected: "Selected:",
+    remove: "Remove photograph",
+    checklist: "PHOTO GUIDE",
+    observe: "Get a better diagnosis",
     checklistItems: [
-      'Compare affected and healthy plants of the same variety.',
-      'Check whether the problem began after rain, irrigation, fertilizer or spraying.',
-      'Look for insects, eggs, webbing, fungal growth or water-soaked lesions.',
-      'Record the percentage of plants affected and how quickly symptoms spread.'
+      "Take photographs in good daylight.",
+      "Focus clearly on the affected plant part.",
+      "Include visible spots, insects or damaged leaves.",
+      "Avoid blurry photographs and unnecessary backgrounds."
     ],
-    expertNote: 'A clear field history often helps an expert distinguish disease, pest damage, nutrient deficiency and environmental stress.',
-    create: 'Create symptom assessment →',
-    reset: 'Reset',
-    result: 'GUIDED OBSERVATIONS',
-    possible: 'possible causes to investigate',
-    notDiagnosis: 'Not a diagnosis',
-    nextChecks: 'Recommended next checks',
-    saved: 'Saved',
-    noLocation: 'Location not provided',
-    history: 'LOCAL HISTORY',
-    previous: 'Previous symptom records',
-    descriptionOnly: 'Description only',
-    locationNotSet: 'Location not set',
-    enterError: 'Enter the crop and at least one symptom.',
-    imageError: 'Choose an image smaller than 5 MB.',
-    savedMessage: 'Symptom assessment saved on this device.',
+    expertNote: "A clear photograph and accurate crop details help AI assess the problem.",
+    create: "Analyse crop with AI →",
+    reset: "Reset",
+    analysing: "AI is analysing your crop...",
+    analysingNote: "Examining symptoms and preparing crop-specific recommendations.",
+    result: "AI CROP HEALTH REPORT",
+    preliminary: "Preliminary assessment",
+    cropDetected: "Crop identification",
+    diagnosis: "Possible diagnosis",
+    category: "Problem category",
+    urgency: "Urgency",
+    imageQuality: "Image quality",
+    summary: "Overall assessment",
+    visibleSymptoms: "Observed symptoms",
+    possibleCauses: "Possible causes",
+    immediateCare: "Immediate care",
+    treatment: "Treatment guidance",
+    prevention: "Prevention measures",
+    nextChecks: "Recommended next checks",
+    limitations: "Limitations and precautions",
+    history: "DIAGNOSIS HISTORY",
+    previous: "Previous crop reports",
+    open: "View report",
+    delete: "Delete report",
+    saved: "Saved on this device",
+    savedMessage: "Crop diagnosis report saved.",
+    noLocation: "Location not provided",
+    unknown: "Unknown",
+    descriptionOnly: "Description-based assessment",
+    imageBased: "Image-based assessment",
+    enterError: "Upload a crop photograph or enter the crop name and symptoms.",
+    imageError: "Choose a JPG, PNG or WebP image smaller than 5 MB.",
+    aiError: "Unable to analyse your crop. Check your connection and try again.",
+    translating: "Translating your report...",
+    translationError: "Translation failed. The original report is displayed.",
+    retry: "Retry translation",
+    oldReport: "Previous symptom assessment",
+    oldNote: "This record was created using the earlier symptom checker, not AI image analysis.",
+    noDetails: "No additional findings.",
     stages: [
-      'Not yet sown',
-      'Seedling',
-      'Vegetative growth',
-      'Flowering',
-      'Fruiting / grain filling',
-      'Maturity'
+      "Unknown",
+      "Seedling",
+      "Vegetative growth",
+      "Flowering",
+      "Fruiting / grain filling",
+      "Maturity"
     ],
     symptomOptions: [
-      'Yellowing leaves',
-      'Brown or black spots',
-      'Wilting',
-      'Holes or chewed leaves',
-      'Stunted growth',
-      'Rot or mould',
-      'Curling or distorted leaves',
-      'Poor flowering or fruit set'
-    ],
-    causes: [
-      'Nutrient imbalance, soil pH issue or root stress may be involved. Compare affected old and new leaves and review a recent soil test.',
-      'Waterlogging, poor drainage, root injury or a wilt-related disease are possible. Check soil moisture and the root collar before changing irrigation.',
-      'Leaf-spot pathogens or chewing insects may be involved. Inspect both sides of leaves and look for insects, frass or spreading lesions.',
-      'Moisture stress, pollination conditions, nutrient imbalance or pest damage may affect flowering and fruit set.',
-      'The description is not enough to narrow down likely causes. Record when symptoms began, which plant parts are affected and whether the pattern is spreading.'
-    ],
-    nextSteps: [
-      'Photograph both healthy and affected plants in good daylight, including close-ups and the whole plant.',
-      'Check whether symptoms occur in patches, field edges or across the entire plot.',
-      'Inspect leaf undersides, stems, roots and soil moisture; note recent rainfall and spray history.',
-      'Avoid applying pesticides or mixing products until the pest or disease is identified and a locally approved treatment is confirmed.'
+      "Yellowing leaves",
+      "Brown or black spots",
+      "Wilting",
+      "Holes or chewed leaves",
+      "Stunted growth",
+      "Rot or mould",
+      "Curling or distorted leaves",
+      "Poor flowering or fruit set"
     ]
   },
 
   kn: {
-    kicker: 'ಬೆಳೆ ರಕ್ಷಣೆ',
-    title: 'ರೋಗ ಮತ್ತು ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನೆ',
-    desc: 'ಲಕ್ಷಣಗಳನ್ನು ದಾಖಲಿಸಿ ಮತ್ತು ಬೆಳೆ ಫೋಟೋ ಸೇರಿಸಿ ಹೊಲದ ಪರಿಶೀಲನೆಯನ್ನು ಕ್ರಮಬದ್ಧಗೊಳಿಸಿ.',
-    status: 'ಬ್ರೌಸರ್ ಆಧಾರಿತ ಪರಿಶೀಲನೆ',
-    important: 'ಪ್ರಮುಖ ಮಿತಿ:',
-    limitation: 'ಈ ಫ್ರಂಟ್‌ಎಂಡ್‌ನಲ್ಲಿ KrushiConnect ನ AI ಚಿತ್ರ ರೋಗನಿರ್ಣಯ ಮಾದರಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ. ಕೆಳಗಿನ ಸಾಧನವು ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ ಮಾತ್ರ; ಇದು AI ರೋಗನಿರ್ಣಯವಲ್ಲ. ಫೋಟೋದಿಂದ ರೋಗಕಾರಕವನ್ನು ಗುರುತಿಸಲು ಅಥವಾ ಚಿಕಿತ್ಸೆಯನ್ನು ಸೂಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಶಂಕಿತ ರೋಗವನ್ನು KVK, ಕೃಷಿ ಅಧಿಕಾರಿ ಅಥವಾ ಅರ್ಹ ಸಸ್ಯ ಆರೋಗ್ಯ ತಜ್ಞರಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
-    newCase: 'ಹೊಸ ಪ್ರಕರಣ',
-    describe: 'ಬಾಧಿತ ಬೆಳೆಯ ವಿವರ ನೀಡಿ',
-    crop: 'ಬೆಳೆಯ ಹೆಸರು',
-    cropPlaceholder: 'ಉದಾ: ಟೊಮೆಟೊ, ರಾಗಿ, ಭತ್ತ',
-    stage: 'ಬೆಳವಣಿಗೆಯ ಹಂತ',
-    district: 'ಜಿಲ್ಲೆ / ಸ್ಥಳ',
-    districtPlaceholder: 'ಜಿಲ್ಲೆ',
-    symptoms: 'ಕಾಣುವ ಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ',
-    observations: 'ಹೆಚ್ಚುವರಿ ಅವಲೋಕನಗಳು',
-    observationsPlaceholder: 'ಇದು ಯಾವಾಗ ಪ್ರಾರಂಭವಾಯಿತು? ಯಾವ ಎಲೆಗಳು ಅಥವಾ ಸಸ್ಯದ ಭಾಗಗಳು ಬಾಧಿತವಾಗಿವೆ? ಹರಡುತ್ತಿದೆಯೇ? ಇತ್ತೀಚಿನ ಮಳೆ ಅಥವಾ ಸಿಂಪಡಣೆ?',
-    attach: 'ಬೆಳೆಯ ಫೋಟೋ ಸೇರಿಸಿ',
-    photoNote: 'ಫೋಟೋ ಈ ಸೆಷನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ; ಯಾವುದೇ ಚಿತ್ರ ವಿಶ್ಲೇಷಣಾ ಮಾದರಿಯಿಂದ ಪರಿಶೀಲಿಸಲಾಗುವುದಿಲ್ಲ.',
-    selected: 'ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ:',
-    checklist: 'ಹೊಲದ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ',
-    observe: 'ಏನನ್ನು ಗಮನಿಸಬೇಕು?',
+    kicker: "AI ಆಧಾರಿತ ಬೆಳೆ ರಕ್ಷಣೆ",
+    title: "ಬೆಳೆ ರೋಗ ಪರಿಶೀಲನೆ",
+    desc: "ಬೆಳೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು AI ಮೂಲಕ ಬೆಳೆಯ ಆರೋಗ್ಯದ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.",
+    status: "AI ಚಿತ್ರ ವಿಶ್ಲೇಷಣೆ",
+    important: "ಮುಖ್ಯ ಸೂಚನೆ:",
+    limitation: "AI ನೀಡುವ ಫಲಿತಾಂಶಗಳು ಪ್ರಾಥಮಿಕ ಅಂದಾಜುಗಳಾಗಿವೆ. ಚಿಕಿತ್ಸೆ ನೀಡುವ ಮೊದಲು ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ಕೃಷಿ ತಜ್ಞರಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    newCase: "ಹೊಸ ಪರಿಶೀಲನೆ",
+    describe: "ನಿಮ್ಮ ಬೆಳೆಯ ವಿವರ ನೀಡಿ",
+    crop: "ಬೆಳೆಯ ಹೆಸರು (ಫೋಟೋ ಇದ್ದರೆ ಐಚ್ಛಿಕ)",
+    cropPlaceholder: "ಉದಾ: ಟೊಮೆಟೊ, ಭತ್ತ, ಅಡಿಕೆ",
+    stage: "ಬೆಳವಣಿಗೆಯ ಹಂತ",
+    district: "ಜಿಲ್ಲೆ / ಸ್ಥಳ",
+    districtPlaceholder: "ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ನಮೂದಿಸಿ",
+    symptoms: "ಕಾಣುವ ಲಕ್ಷಣಗಳು (ಫೋಟೋ ಇದ್ದರೆ ಐಚ್ಛಿಕ)",
+    observations: "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ",
+    observationsPlaceholder: "ಸಮಸ್ಯೆ ಯಾವಾಗ ಪ್ರಾರಂಭವಾಯಿತು ಮತ್ತು ಹರಡುತ್ತಿದೆಯೇ ಎಂದು ವಿವರಿಸಿ...",
+    attach: "ಬೆಳೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    camera: "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+    photoNote: "JPG, PNG ಅಥವಾ WebP · ಗರಿಷ್ಠ 5 MB",
+    privacy: "ವಿಶ್ಲೇಷಣೆಗಾಗಿ ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಬೆಳೆಯ ವಿವರಗಳನ್ನು Gemini ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+    selected: "ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ:",
+    remove: "ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+    checklist: "ಫೋಟೋ ಮಾರ್ಗದರ್ಶಿ",
+    observe: "ಉತ್ತಮ ಪರಿಶೀಲನೆಗಾಗಿ",
     checklistItems: [
-      'ಒಂದೇ ತಳಿಯ ಆರೋಗ್ಯಕರ ಮತ್ತು ಬಾಧಿತ ಗಿಡಗಳನ್ನು ಹೋಲಿಕೆ ಮಾಡಿ.',
-      'ಮಳೆ, ನೀರಾವರಿ, ಗೊಬ್ಬರ ಅಥವಾ ಸಿಂಪಡಣೆಯ ನಂತರ ಸಮಸ್ಯೆ ಪ್ರಾರಂಭವಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
-      'ಕೀಟಗಳು, ಮೊಟ್ಟೆಗಳು, ಜಾಲ, ಶಿಲೀಂಧ್ರ ಬೆಳವಣಿಗೆ ಅಥವಾ ನೀರು ತುಂಬಿದ ಗಾಯಗಳನ್ನು ಗಮನಿಸಿ.',
-      'ಎಷ್ಟು ಶೇಕಡಾ ಗಿಡಗಳು ಬಾಧಿತವಾಗಿವೆ ಮತ್ತು ಲಕ್ಷಣಗಳು ಎಷ್ಟು ವೇಗವಾಗಿ ಹರಡುತ್ತಿವೆ ಎಂಬುದನ್ನು ದಾಖಲಿಸಿ.'
+      "ಉತ್ತಮ ಹಗಲಿನ ಬೆಳಕಿನಲ್ಲಿ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+      "ಬಾಧಿತ ಸಸ್ಯದ ಭಾಗವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಸೆರೆಹಿಡಿಯಿರಿ.",
+      "ಚುಕ್ಕೆಗಳು, ಕೀಟಗಳು ಅಥವಾ ಹಾನಿಗೊಳಗಾದ ಎಲೆಗಳು ಕಾಣುವಂತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+      "ಅಸ್ಪಷ್ಟ ಚಿತ್ರಗಳು ಮತ್ತು ಅನಗತ್ಯ ಹಿನ್ನೆಲೆಯನ್ನು ತಪ್ಪಿಸಿ."
     ],
-    expertNote: 'ಹೊಲದ ಸ್ಪಷ್ಟ ಇತಿಹಾಸವು ರೋಗ, ಕೀಟ ಹಾನಿ, ಪೋಷಕಾಂಶಗಳ ಕೊರತೆ ಮತ್ತು ಪರಿಸರದ ಒತ್ತಡವನ್ನು ಪ್ರತ್ಯೇಕಿಸಲು ತಜ್ಞರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.',
-    create: 'ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನೆ ರಚಿಸಿ →',
-    reset: 'ಮರುಹೊಂದಿಸಿ',
-    result: 'ಮಾರ್ಗದರ್ಶಿತ ಅವಲೋಕನಗಳು',
-    possible: 'ಪರಿಶೀಲಿಸಬೇಕಾದ ಸಂಭವನೀಯ ಕಾರಣಗಳು',
-    notDiagnosis: 'ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ',
-    nextChecks: 'ಮುಂದಿನ ಶಿಫಾರಸು ಮಾಡಲಾದ ಪರಿಶೀಲನೆಗಳು',
-    saved: 'ಉಳಿಸಲಾಗಿದೆ',
-    noLocation: 'ಸ್ಥಳ ನೀಡಲಾಗಿಲ್ಲ',
-    history: 'ಸ್ಥಳೀಯ ಇತಿಹಾಸ',
-    previous: 'ಹಿಂದಿನ ಲಕ್ಷಣಗಳ ದಾಖಲೆಗಳು',
-    descriptionOnly: 'ವಿವರಣೆ ಮಾತ್ರ',
-    locationNotSet: 'ಸ್ಥಳ ಹೊಂದಿಸಲಾಗಿಲ್ಲ',
-    enterError: 'ಬೆಳೆಯ ಹೆಸರನ್ನು ಮತ್ತು ಕನಿಷ್ಠ ಒಂದು ಲಕ್ಷಣವನ್ನು ನಮೂದಿಸಿ.',
-    imageError: '5 MB ಗಿಂತ ಚಿಕ್ಕದಾದ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
-    savedMessage: 'ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.',
+    expertNote: "ಸ್ಪಷ್ಟವಾದ ಫೋಟೋ ಮತ್ತು ಸರಿಯಾದ ಬೆಳೆಯ ವಿವರಗಳು AI ಪರಿಶೀಲನೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತವೆ.",
+    create: "AI ಮೂಲಕ ಬೆಳೆ ಪರಿಶೀಲಿಸಿ →",
+    reset: "ಮರುಹೊಂದಿಸಿ",
+    analysing: "AI ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದೆ...",
+    analysingNote: "ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಬೆಳೆಗೆ ಸೂಕ್ತವಾದ ಸಲಹೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ.",
+    result: "AI ಬೆಳೆ ಆರೋಗ್ಯ ವರದಿ",
+    preliminary: "ಪ್ರಾಥಮಿಕ ಪರಿಶೀಲನೆ",
+    cropDetected: "ಬೆಳೆಯ ಗುರುತಿಸುವಿಕೆ",
+    diagnosis: "ಸಂಭವನೀಯ ರೋಗ ಅಥವಾ ಸಮಸ್ಯೆ",
+    category: "ಸಮಸ್ಯೆಯ ವಿಧ",
+    urgency: "ತುರ್ತು ಕ್ರಮದ ಅಗತ್ಯ",
+    imageQuality: "ಚಿತ್ರದ ಗುಣಮಟ್ಟ",
+    summary: "ಒಟ್ಟಾರೆ ಪರಿಶೀಲನೆ",
+    visibleSymptoms: "ಗಮನಿಸಿದ ಲಕ್ಷಣಗಳು",
+    possibleCauses: "ಸಂಭವನೀಯ ಕಾರಣಗಳು",
+    immediateCare: "ತಕ್ಷಣದ ಆರೈಕೆ",
+    treatment: "ಚಿಕಿತ್ಸಾ ಮಾರ್ಗದರ್ಶನ",
+    prevention: "ತಡೆಗಟ್ಟುವ ಕ್ರಮಗಳು",
+    nextChecks: "ಮುಂದಿನ ಪರಿಶೀಲನೆಗಳು",
+    limitations: "ಮಿತಿಗಳು ಮತ್ತು ಮುನ್ನೆಚ್ಚರಿಕೆಗಳು",
+    history: "ಪರಿಶೀಲನೆಯ ಇತಿಹಾಸ",
+    previous: "ಹಿಂದಿನ ಬೆಳೆ ವರದಿಗಳು",
+    open: "ವರದಿ ನೋಡಿ",
+    delete: "ವರದಿ ಅಳಿಸಿ",
+    saved: "ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+    savedMessage: "ಬೆಳೆ ಪರಿಶೀಲನೆಯ ವರದಿಯನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
+    noLocation: "ಸ್ಥಳ ನೀಡಲಾಗಿಲ್ಲ",
+    unknown: "ತಿಳಿದಿಲ್ಲ",
+    descriptionOnly: "ವಿವರಣೆ ಆಧಾರಿತ ಪರಿಶೀಲನೆ",
+    imageBased: "ಚಿತ್ರ ಆಧಾರಿತ ಪರಿಶೀಲನೆ",
+    enterError: "ಬೆಳೆಯ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಬೆಳೆಯ ಹೆಸರು ಮತ್ತು ಲಕ್ಷಣಗಳನ್ನು ನಮೂದಿಸಿ.",
+    imageError: "5 MB ಗಿಂತ ಚಿಕ್ಕದಾದ JPG, PNG ಅಥವಾ WebP ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    aiError: "ಬೆಳೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    translating: "ನಿಮ್ಮ ವರದಿಯನ್ನು ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ...",
+    translationError: "ಅನುವಾದ ವಿಫಲವಾಗಿದೆ. ಮೂಲ ವರದಿಯನ್ನು ತೋರಿಸಲಾಗಿದೆ.",
+    retry: "ಮತ್ತೆ ಅನುವಾದಿಸಿ",
+    oldReport: "ಹಿಂದಿನ ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನೆ",
+    oldNote: "ಈ ದಾಖಲೆಯನ್ನು ಹಿಂದಿನ ಲಕ್ಷಣಗಳ ಪರಿಶೀಲನಾ ಸಾಧನದಿಂದ ರಚಿಸಲಾಗಿದೆ. AI ಚಿತ್ರ ವಿಶ್ಲೇಷಣೆಯಿಂದ ಅಲ್ಲ.",
+    noDetails: "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ ಇಲ್ಲ.",
     stages: [
-      'ಇನ್ನೂ ಬಿತ್ತನೆ ಮಾಡಿಲ್ಲ',
-      'ಸಸಿ ಹಂತ',
-      'ಸಸ್ಯಕ ಬೆಳವಣಿಗೆ',
-      'ಹೂಬಿಡುವಿಕೆ',
-      'ಹಣ್ಣು / ಕಾಳು ತುಂಬುವ ಹಂತ',
-      'ಪಕ್ವತೆ'
+      "ತಿಳಿದಿಲ್ಲ",
+      "ಸಸಿ ಹಂತ",
+      "ಸಸ್ಯಕ ಬೆಳವಣಿಗೆ",
+      "ಹೂಬಿಡುವಿಕೆ",
+      "ಹಣ್ಣು / ಕಾಳು ತುಂಬುವ ಹಂತ",
+      "ಪಕ್ವತೆ"
     ],
     symptomOptions: [
-      'ಎಲೆಗಳು ಹಳದಿಯಾಗುವುದು',
-      'ಕಂದು ಅಥವಾ ಕಪ್ಪು ಚುಕ್ಕೆಗಳು',
-      'ಗಿಡ ಬಾಡುವುದು',
-      'ಎಲೆಗಳಲ್ಲಿ ರಂಧ್ರಗಳು ಅಥವಾ ಕಚ್ಚಿದ ಗುರುತುಗಳು',
-      'ಗಿಡದ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗುವುದು',
-      'ಕೊಳೆತ ಅಥವಾ ಬೂಷ್ಟು',
-      'ಎಲೆಗಳು ಮುದುಡುವುದು ಅಥವಾ ಆಕಾರ ಬದಲಾಗುವುದು',
-      'ಕಡಿಮೆ ಹೂಬಿಡುವಿಕೆ ಅಥವಾ ಹಣ್ಣು ಕಟ್ಟುವಿಕೆ'
-    ],
-    causes: [
-      'ಪೋಷಕಾಂಶಗಳ ಅಸಮತೋಲನ, ಮಣ್ಣಿನ pH ಸಮಸ್ಯೆ ಅಥವಾ ಬೇರುಗಳ ಒತ್ತಡ ಕಾರಣವಾಗಿರಬಹುದು. ಬಾಧಿತ ಹಳೆಯ ಮತ್ತು ಹೊಸ ಎಲೆಗಳನ್ನು ಹೋಲಿಸಿ, ಇತ್ತೀಚಿನ ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
-      'ನೀರು ನಿಲ್ಲುವುದು, ಕಳಪೆ ಒಳಚರಂಡಿ, ಬೇರುಗಳಿಗೆ ಹಾನಿ ಅಥವಾ ಬಾಡುವಿಕೆಗೆ ಸಂಬಂಧಿಸಿದ ರೋಗ ಸಾಧ್ಯತೆಗಳಿವೆ. ನೀರಾವರಿ ಬದಲಿಸುವ ಮೊದಲು ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಕಾಂಡದ ಬುಡವನ್ನು ಪರಿಶೀಲಿಸಿ.',
-      'ಎಲೆ ಚುಕ್ಕೆ ರೋಗಕಾರಕಗಳು ಅಥವಾ ಎಲೆ ತಿನ್ನುವ ಕೀಟಗಳು ಕಾರಣವಾಗಿರಬಹುದು. ಎಲೆಗಳ ಎರಡೂ ಬದಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಕೀಟಗಳು, ಕೀಟಗಳ ಮಲ ಅಥವಾ ಹರಡುತ್ತಿರುವ ಗಾಯಗಳನ್ನು ಗಮನಿಸಿ.',
-      'ತೇವಾಂಶದ ಒತ್ತಡ, ಪರಾಗಸ್ಪರ್ಶದ ಪರಿಸ್ಥಿತಿ, ಪೋಷಕಾಂಶಗಳ ಅಸಮತೋಲನ ಅಥವಾ ಕೀಟ ಹಾನಿ ಹೂಬಿಡುವಿಕೆ ಮತ್ತು ಹಣ್ಣು ಕಟ್ಟುವಿಕೆಯ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರಬಹುದು.',
-      'ನೀಡಿರುವ ವಿವರಣೆಯಿಂದ ನಿಖರವಾದ ಕಾರಣವನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಲಕ್ಷಣಗಳು ಯಾವಾಗ ಪ್ರಾರಂಭವಾದವು, ಯಾವ ಭಾಗಗಳು ಬಾಧಿತವಾಗಿವೆ ಮತ್ತು ಸಮಸ್ಯೆ ಹರಡುತ್ತಿದೆಯೇ ಎಂಬುದನ್ನು ದಾಖಲಿಸಿ.'
-    ],
-    nextSteps: [
-      'ಉತ್ತಮ ಹಗಲಿನ ಬೆಳಕಿನಲ್ಲಿ ಆರೋಗ್ಯಕರ ಮತ್ತು ಬಾಧಿತ ಗಿಡಗಳ ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ. ಹತ್ತಿರದ ಚಿತ್ರಗಳ ಜೊತೆಗೆ ಇಡೀ ಗಿಡದ ಚಿತ್ರವನ್ನೂ ತೆಗೆದುಕೊಳ್ಳಿ.',
-      'ಲಕ್ಷಣಗಳು ಕೆಲವು ಪ್ರದೇಶಗಳಲ್ಲಿ, ಹೊಲದ ಅಂಚಿನಲ್ಲಿ ಅಥವಾ ಇಡೀ ಹೊಲದಲ್ಲಿ ಕಾಣಿಸುತ್ತಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',
-      'ಎಲೆಗಳ ಕೆಳಭಾಗ, ಕಾಂಡ, ಬೇರುಗಳು ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ. ಇತ್ತೀಚಿನ ಮಳೆ ಮತ್ತು ಸಿಂಪಡಣೆಯ ವಿವರಗಳನ್ನು ದಾಖಲಿಸಿ.',
-      'ಕೀಟ ಅಥವಾ ರೋಗವನ್ನು ಗುರುತಿಸಿ ಸ್ಥಳೀಯವಾಗಿ ಅನುಮೋದಿತ ಚಿಕಿತ್ಸೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳುವವರೆಗೆ ಕೀಟನಾಶಕಗಳನ್ನು ಬಳಸಬೇಡಿ ಅಥವಾ ಉತ್ಪನ್ನಗಳನ್ನು ಮಿಶ್ರಣ ಮಾಡಬೇಡಿ.'
+      "ಎಲೆಗಳು ಹಳದಿಯಾಗುವುದು",
+      "ಕಂದು ಅಥವಾ ಕಪ್ಪು ಚುಕ್ಕೆಗಳು",
+      "ಗಿಡ ಬಾಡುವುದು",
+      "ಎಲೆಗಳಲ್ಲಿ ರಂಧ್ರಗಳು",
+      "ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗುವುದು",
+      "ಕೊಳೆತ ಅಥವಾ ಬೂಷ್ಟು",
+      "ಎಲೆಗಳು ಮುದುಡುವುದು",
+      "ಕಡಿಮೆ ಹೂಬಿಡುವಿಕೆ ಅಥವಾ ಹಣ್ಣು ಕಟ್ಟುವಿಕೆ"
     ]
   },
 
   hi: {
-    kicker: 'फसल सुरक्षा',
-    title: 'रोग और लक्षण जाँच',
-    desc: 'लक्षण दर्ज करें और खेत की व्यवस्थित जाँच के लिए फसल की तस्वीर जोड़ें।',
-    status: 'ब्राउज़र आधारित जाँच',
-    important: 'महत्वपूर्ण सीमा:',
-    limitation: 'इस फ्रंटएंड में KrushiConnect का AI इमेज-डायग्नोसिस मॉडल काम नहीं करता है। यह उपकरण केवल लक्षणों की जाँच सूची है, AI निदान नहीं। यह तस्वीर से रोगजनक की पहचान या उपचार की सलाह नहीं दे सकता। संदिग्ध रोग की पुष्टि KVK, कृषि अधिकारी या योग्य पौधा-स्वास्थ्य विशेषज्ञ से करें।',
-    newCase: 'नया मामला',
-    describe: 'प्रभावित फसल का विवरण दें',
-    crop: 'फसल का नाम',
-    cropPlaceholder: 'जैसे: टमाटर, रागी, धान',
-    stage: 'विकास का चरण',
-    district: 'जिला / स्थान',
-    districtPlaceholder: 'जिला',
-    symptoms: 'दिखाई देने वाले लक्षण चुनें',
-    observations: 'अतिरिक्त जानकारी',
-    observationsPlaceholder: 'यह कब शुरू हुआ? कौन-सी पत्तियाँ या पौधे के हिस्से प्रभावित हैं? क्या यह फैल रहा है? हाल की बारिश या छिड़काव?',
-    attach: 'फसल की तस्वीर जोड़ें',
-    photoNote: 'तस्वीर केवल इस सत्र में रखी जाती है; इसका विश्लेषण किसी विज़न मॉडल द्वारा नहीं किया जाता।',
-    selected: 'चुना गया:',
-    checklist: 'खेत जाँच सूची',
-    observe: 'किन बातों पर ध्यान दें',
+    kicker: "AI आधारित फसल सुरक्षा",
+    title: "फसल रोग की जाँच",
+    desc: "फसल की तस्वीर अपलोड करें और AI से फसल स्वास्थ्य की जानकारी प्राप्त करें।",
+    status: "AI चित्र विश्लेषण",
+    important: "महत्वपूर्ण सूचना:",
+    limitation: "AI के निष्कर्ष प्रारंभिक हैं। उपचार करने से पहले कृषि विज्ञान केंद्र या कृषि विशेषज्ञ से पुष्टि करें।",
+    newCase: "नई जाँच",
+    describe: "अपनी फसल के बारे में बताएं",
+    crop: "फसल का नाम (तस्वीर होने पर वैकल्पिक)",
+    cropPlaceholder: "जैसे: टमाटर, धान, सुपारी",
+    stage: "विकास का चरण",
+    district: "जिला / स्थान",
+    districtPlaceholder: "अपना जिला दर्ज करें",
+    symptoms: "दिखाई देने वाले लक्षण (तस्वीर होने पर वैकल्पिक)",
+    observations: "अतिरिक्त जानकारी",
+    observationsPlaceholder: "बताएं कि समस्या कब शुरू हुई और क्या यह फैल रही है...",
+    attach: "फसल की तस्वीर अपलोड करें",
+    camera: "तस्वीर लें",
+    photoNote: "JPG, PNG या WebP · अधिकतम 5 MB",
+    privacy: "विश्लेषण के लिए आपकी तस्वीर और फसल की जानकारी Gemini को भेजी जाएगी।",
+    selected: "चुना गया:",
+    remove: "तस्वीर हटाएं",
+    checklist: "फोटो मार्गदर्शिका",
+    observe: "बेहतर जाँच के लिए",
     checklistItems: [
-      'एक ही किस्म के प्रभावित और स्वस्थ पौधों की तुलना करें।',
-      'जाँचें कि समस्या बारिश, सिंचाई, उर्वरक या छिड़काव के बाद शुरू हुई या नहीं।',
-      'कीड़े, अंडे, जाले, फफूँद या पानी से भीगे घाव देखें।',
-      'प्रभावित पौधों का प्रतिशत और लक्षण कितनी तेज़ी से फैल रहे हैं, दर्ज करें।'
+      "अच्छी दिन की रोशनी में तस्वीर लें।",
+      "प्रभावित पौधे के हिस्से की स्पष्ट तस्वीर लें।",
+      "धब्बे, कीट या क्षतिग्रस्त पत्तियां दिखाएं।",
+      "धुंधली तस्वीरों और अनावश्यक पृष्ठभूमि से बचें।"
     ],
-    expertNote: 'खेत का स्पष्ट इतिहास विशेषज्ञ को रोग, कीट क्षति, पोषक तत्वों की कमी और पर्यावरणीय तनाव में अंतर करने में मदद करता है।',
-    create: 'लक्षणों का आकलन बनाएँ →',
-    reset: 'रीसेट करें',
-    result: 'मार्गदर्शित अवलोकन',
-    possible: 'जाँच करने योग्य संभावित कारण',
-    notDiagnosis: 'यह निदान नहीं है',
-    nextChecks: 'आगे की सुझाई गई जाँच',
-    saved: 'सहेजा गया',
-    noLocation: 'स्थान नहीं दिया गया',
-    history: 'स्थानीय इतिहास',
-    previous: 'पिछले लक्षण रिकॉर्ड',
-    descriptionOnly: 'केवल विवरण',
-    locationNotSet: 'स्थान निर्धारित नहीं है',
-    enterError: 'फसल का नाम और कम से कम एक लक्षण दर्ज करें।',
-    imageError: '5 MB से छोटी तस्वीर चुनें।',
-    savedMessage: 'लक्षणों का आकलन इस डिवाइस पर सहेजा गया।',
+    expertNote: "स्पष्ट तस्वीर और सही फसल जानकारी AI को समस्या समझने में मदद करती है।",
+    create: "AI से फसल की जाँच करें →",
+    reset: "रीसेट करें",
+    analysing: "AI आपकी फसल की जाँच कर रहा है...",
+    analysingNote: "लक्षणों की जाँच और फसल के अनुसार सुझाव तैयार किए जा रहे हैं।",
+    result: "AI फसल स्वास्थ्य रिपोर्ट",
+    preliminary: "प्रारंभिक आकलन",
+    cropDetected: "फसल की पहचान",
+    diagnosis: "संभावित रोग या समस्या",
+    category: "समस्या की श्रेणी",
+    urgency: "तत्काल कार्रवाई की आवश्यकता",
+    imageQuality: "तस्वीर की गुणवत्ता",
+    summary: "समग्र आकलन",
+    visibleSymptoms: "देखे गए लक्षण",
+    possibleCauses: "संभावित कारण",
+    immediateCare: "तत्काल देखभाल",
+    treatment: "उपचार मार्गदर्शन",
+    prevention: "रोकथाम के उपाय",
+    nextChecks: "आगे की आवश्यक जाँच",
+    limitations: "सीमाएं और सावधानियां",
+    history: "जाँच का इतिहास",
+    previous: "पिछली फसल रिपोर्ट",
+    open: "रिपोर्ट देखें",
+    delete: "रिपोर्ट हटाएं",
+    saved: "इस डिवाइस पर सहेजा गया",
+    savedMessage: "फसल जाँच रिपोर्ट सहेजी गई।",
+    noLocation: "स्थान नहीं दिया गया",
+    unknown: "अज्ञात",
+    descriptionOnly: "विवरण आधारित आकलन",
+    imageBased: "तस्वीर आधारित आकलन",
+    enterError: "फसल की तस्वीर अपलोड करें या फसल का नाम और लक्षण दर्ज करें।",
+    imageError: "5 MB से छोटी JPG, PNG या WebP तस्वीर चुनें।",
+    aiError: "फसल की जाँच नहीं हो सकी। इंटरनेट कनेक्शन जांचें और फिर प्रयास करें।",
+    translating: "आपकी रिपोर्ट का अनुवाद हो रहा है...",
+    translationError: "अनुवाद विफल रहा। मूल रिपोर्ट दिखाई जा रही है।",
+    retry: "दोबारा अनुवाद करें",
+    oldReport: "पिछला लक्षण आकलन",
+    oldNote: "यह रिकॉर्ड पुराने लक्षण जाँच उपकरण से बनाया गया था, AI चित्र विश्लेषण से नहीं।",
+    noDetails: "कोई अतिरिक्त जानकारी नहीं।",
     stages: [
-      'अभी बुवाई नहीं हुई',
-      'पौध अवस्था',
-      'वानस्पतिक विकास',
-      'फूल आना',
-      'फल लगना / दाना भरना',
-      'परिपक्वता'
+      "अज्ञात",
+      "पौध अवस्था",
+      "वानस्पतिक विकास",
+      "फूल आना",
+      "फल लगना / दाना भरना",
+      "परिपक्वता"
     ],
     symptomOptions: [
-      'पत्तियों का पीला होना',
-      'भूरे या काले धब्बे',
-      'मुरझाना',
-      'पत्तियों में छेद या कुतरने के निशान',
-      'रुकी हुई वृद्धि',
-      'सड़न या फफूँद',
-      'मुड़ी हुई या विकृत पत्तियाँ',
-      'कम फूल आना या फल लगना'
-    ],
-    causes: [
-      'पोषक तत्वों का असंतुलन, मिट्टी के pH की समस्या या जड़ों पर तनाव कारण हो सकते हैं। प्रभावित पुरानी और नई पत्तियों की तुलना करें और हाल की मिट्टी जाँच रिपोर्ट देखें।',
-      'जलभराव, खराब जल निकासी, जड़ों को चोट या मुरझाने से जुड़ी बीमारी संभव है। सिंचाई बदलने से पहले मिट्टी की नमी और तने के आधार की जाँच करें।',
-      'पत्ती धब्बा रोगजनक या पत्तियाँ खाने वाले कीट कारण हो सकते हैं। पत्तियों के दोनों तरफ देखें और कीड़े, कीटों का मल या फैलते घाव जाँचें।',
-      'नमी का तनाव, परागण की स्थिति, पोषक तत्वों का असंतुलन या कीट क्षति फूल आने और फल लगने को प्रभावित कर सकती है।',
-      'दिए गए विवरण से संभावित कारणों को सीमित करना संभव नहीं है। लक्षण कब शुरू हुए, पौधे के कौन-से हिस्से प्रभावित हैं और क्या समस्या फैल रही है, यह दर्ज करें।'
-    ],
-    nextSteps: [
-      'अच्छी दिन की रोशनी में स्वस्थ और प्रभावित पौधों की तस्वीर लें। पास से तस्वीरों के साथ पूरे पौधे की तस्वीर भी लें।',
-      'जाँचें कि लक्षण कुछ हिस्सों, खेत के किनारों या पूरे खेत में दिखाई दे रहे हैं।',
-      'पत्तियों के नीचे, तने, जड़ों और मिट्टी की नमी की जाँच करें। हाल की बारिश और छिड़काव का इतिहास दर्ज करें।',
-      'कीट या रोग की पहचान और स्थानीय रूप से स्वीकृत उपचार की पुष्टि होने तक कीटनाशक न डालें और उत्पादों को न मिलाएँ।'
+      "पत्तियों का पीला होना",
+      "भूरे या काले धब्बे",
+      "मुरझाना",
+      "पत्तियों में छेद",
+      "रुकी हुई वृद्धि",
+      "सड़न या फफूंद",
+      "मुड़ी हुई पत्तियां",
+      "कम फूल आना या फल लगना"
     ]
   }
 };
 
+
+// ========================================
+// CONSTANT VALUES
+// ========================================
+
 const stageKeys = [
-  'Not yet sown',
-  'Seedling',
-  'Vegetative growth',
-  'Flowering',
-  'Fruiting / grain filling',
-  'Maturity'
+  "Unknown",
+  "Seedling",
+  "Vegetative growth",
+  "Flowering",
+  "Fruiting / grain filling",
+  "Maturity"
 ];
 
 const symptomKeys = [
-  'Yellowing leaves',
-  'Brown or black spots',
-  'Wilting',
-  'Holes or chewed leaves',
-  'Stunted growth',
-  'Rot or mould',
-  'Curling or distorted leaves',
-  'Poor flowering or fruit set'
+  "Yellowing leaves",
+  "Brown or black spots",
+  "Wilting",
+  "Holes or chewed leaves",
+  "Stunted growth",
+  "Rot or mould",
+  "Curling or distorted leaves",
+  "Poor flowering or fruit set"
 ];
 
+const allowedTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+];
+
+
+// ========================================
+// DATE FORMATTING
+// ========================================
+
 function formatDate(value, language) {
-  const locale = language === 'kn'
-    ? 'kn-IN'
-    : language === 'hi'
-      ? 'hi-IN'
-      : 'en-IN';
-
-  return new Date(value).toLocaleDateString(locale);
-}
-
-function formatDateTime(value, language) {
-  const locale = language === 'kn'
-    ? 'kn-IN'
-    : language === 'hi'
-      ? 'hi-IN'
-      : 'en-IN';
+  const locale =
+    language === "kn"
+      ? "kn-IN"
+      : language === "hi"
+        ? "hi-IN"
+        : "en-IN";
 
   return new Date(value).toLocaleString(locale);
 }
 
-function CropDiagnosis({ farmer, diagnoses, setDiagnoses, notify, language = 'en' }) {
-  const lang = translations[language] ? language : 'en';
+
+// ========================================
+// REUSABLE REPORT SECTION
+// ========================================
+
+function ReportSection({
+  title,
+  icon,
+  items,
+  emptyText
+}) {
+  return (
+    <div
+      className="panel-card"
+      style={{ height: "100%" }}
+    >
+      <div className="panel-head">
+        <h3>{title}</h3>
+        <span className="panel-icon">
+          {icon}
+        </span>
+      </div>
+
+      {Array.isArray(items) && items.length > 0 ? (
+        <ul className="result-list">
+          {items.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted small-text">
+          {emptyText}
+        </p>
+      )}
+    </div>
+  );
+}
+
+
+// ========================================
+// MAIN DISEASE DIAGNOSIS COMPONENT
+// ========================================
+
+function DiseaseDiagnosis({
+  farmer,
+  diagnoses = [],
+  setDiagnoses,
+  notify,
+  language = "en"
+}) {
+  const lang =
+    translations[language] ? language : "en";
+
   const t = translations[lang];
 
-  const [crop, setCrop] = useState('');
-  const [stage, setStage] = useState('Vegetative growth');
-  const [district, setDistrict] = useState(farmer.district || '');
+  const [crop, setCrop] = useState("");
+  const [stage, setStage] = useState("Unknown");
+
+  const [district, setDistrict] = useState(
+    farmer?.district || ""
+  );
+
   const [symptoms, setSymptoms] = useState([]);
-  const [details, setDetails] = useState('');
+  const [details, setDetails] = useState("");
+
   const [image, setImage] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState("");
+
   const [result, setResult] = useState(null);
+
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const [translationResult, setTranslationResult] =
+    useState(null);
+
+  const [translationError, setTranslationError] =
+    useState("");
+
+  const [translationRetry, setTranslationRetry] =
+    useState(0);
+
+  const fileInputRef = useRef(null);
+  const cameraInputRef = useRef(null);
+  const resultRef = useRef(null);
+
+  const mountedRef = useRef(true);
+  const busyRef = useRef(false);
+
+  const records =
+    Array.isArray(diagnoses) ? diagnoses : [];
+
+
+  // ========================================
+  // COMPONENT LIFECYCLE
+  // ========================================
+
+  useEffect(() => {
+    mountedRef.current = true;
+
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+
+  // ========================================
+  // IMAGE PREVIEW
+  // ========================================
+
+  useEffect(() => {
+    if (!image) {
+      setPreviewUrl("");
+      return;
+    }
+
+    const url = URL.createObjectURL(image);
+
+    setPreviewUrl(url);
+
+    return () => {
+      URL.revokeObjectURL(url);
+    };
+  }, [image]);
+
+
+  // ========================================
+  // DYNAMIC REPORT TRANSLATION
+  // ========================================
+
+  const needsTranslation = Boolean(
+    result?.report &&
+    result.reportLanguage !== lang
+  );
+
+  const translationKey = needsTranslation
+    ? JSON.stringify({
+        id: result.id,
+        report: result.report,
+        language: lang
+      })
+    : "";
+
+  const translatedReport =
+    translationResult?.key === translationKey
+      ? translationResult.report
+      : null;
+
+  const displayedReport =
+    translatedReport || result?.report || null;
+
+  const translationFailed =
+    Boolean(translationKey) &&
+    translationError === translationKey;
+
+  const translating =
+    needsTranslation &&
+    !translatedReport &&
+    !translationFailed;
+
+  useEffect(() => {
+    if (!needsTranslation) return;
+
+    let cancelled = false;
+
+    setTranslationError("");
+
+    async function translate() {
+      try {
+        const translated =
+          await translateDiseaseReport(
+            result.report,
+            lang
+          );
+
+        if (cancelled) return;
+
+        setTranslationResult({
+          key: translationKey,
+          report: translated
+        });
+
+      } catch (err) {
+        console.error(
+          "Disease report translation failed:",
+          err
+        );
+
+        if (!cancelled) {
+          setTranslationError(translationKey);
+        }
+      }
+    }
+
+    translate();
+
+    return () => {
+      cancelled = true;
+    };
+
+  }, [
+    result,
+    lang,
+    needsTranslation,
+    translationKey,
+    translationRetry
+  ]);
+
+
+  // ========================================
+  // SCROLL TO REPORT
+  // ========================================
+
+  useEffect(() => {
+    if (result && resultRef.current) {
+      resultRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  }, [result]);
+
+
+  // ========================================
+  // SELECT SYMPTOMS
+  // ========================================
 
   const toggle = (symptom) => {
     setSymptoms(old =>
       old.includes(symptom)
-        ? old.filter(x => x !== symptom)
+        ? old.filter(item => item !== symptom)
         : [...old, symptom]
     );
   };
 
-  const assess = (e) => {
-    e.preventDefault();
 
-    if (!crop.trim() || (!symptoms.length && !details.trim())) {
-      notify(t.enterError);
-      return;
-    }
+  // ========================================
+  // IMAGE SELECTION
+  // ========================================
 
-    const causes = [];
+  const selectImage = (file) => {
+    if (!file || busyRef.current) return;
 
-    if (symptoms.some(x =>
-      ['Yellowing leaves', 'Stunted growth', 'Curling or distorted leaves'].includes(x)
-    )) {
-      causes.push(t.causes[0]);
-    }
+    setError("");
 
-    if (symptoms.some(x =>
-      ['Wilting', 'Rot or mould'].includes(x)
-    )) {
-      causes.push(t.causes[1]);
-    }
+    if (
+      !allowedTypes.includes(file.type) ||
+      file.size > 5 * 1024 * 1024
+    ) {
+      setImage(null);
+      setError(t.imageError);
 
-    if (symptoms.some(x =>
-      ['Brown or black spots', 'Holes or chewed leaves'].includes(x)
-    )) {
-      causes.push(t.causes[2]);
-    }
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
 
-    if (symptoms.includes('Poor flowering or fruit set')) {
-      causes.push(t.causes[3]);
-    }
+      if (cameraInputRef.current) {
+        cameraInputRef.current.value = "";
+      }
 
-    if (!causes.length) {
-      causes.push(t.causes[4]);
-    }
-
-    const record = {
-      id: Date.now(),
-      crop,
-      stage,
-      district,
-      symptoms,
-      details,
-      imageName: image?.name || '',
-      created: new Date().toISOString(),
-      causes,
-      nextSteps: t.nextSteps
-    };
-
-    setResult(record);
-    setDiagnoses([record, ...diagnoses]);
-    notify(t.savedMessage);
-  };
-
-  const preview = (file) => {
-    if (!file) return;
-
-    if (file.size > 5 * 1024 * 1024) {
-      notify(t.imageError);
       return;
     }
 
     setImage(file);
+    setResult(null);
   };
+
+
+  // ========================================
+  // REMOVE IMAGE
+  // ========================================
+
+  const removeImage = () => {
+    setImage(null);
+    setError("");
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+
+    if (cameraInputRef.current) {
+      cameraInputRef.current.value = "";
+    }
+  };
+
+
+  // ========================================
+  // AI DIAGNOSIS
+  // ========================================
+
+  const assess = async (event) => {
+    event.preventDefault();
+
+    if (busyRef.current) return;
+
+    if (
+      !image &&
+      (
+        !crop.trim() ||
+        (!symptoms.length && !details.trim())
+      )
+    ) {
+      setError(t.enterError);
+      return;
+    }
+
+    busyRef.current = true;
+
+    setBusy(true);
+    setError("");
+    setResult(null);
+    setTranslationResult(null);
+    setTranslationError("");
+
+    const submittedLanguage = lang;
+
+    const data = {
+      crop: crop.trim(),
+      stage,
+      district: district.trim(),
+      symptoms: [...symptoms],
+      details: details.trim()
+    };
+
+    try {
+      const report = await diagnoseCropDisease(
+        data,
+        image,
+        submittedLanguage
+      );
+
+      if (!mountedRef.current) return;
+
+      const record = {
+        id: Date.now(),
+        crop: data.crop || report.crop,
+        stage: data.stage,
+        district: data.district,
+        symptoms: data.symptoms,
+        details: data.details,
+
+        imageName: image?.name || "",
+        imageBased: Boolean(image),
+
+        created: new Date().toISOString(),
+
+        report,
+        reportLanguage: submittedLanguage,
+
+        // Compatibility with previous records
+        causes: report.possibleCauses,
+        nextSteps: report.nextChecks
+      };
+
+      setResult(record);
+
+      setDiagnoses(previous => [
+        record,
+        ...(Array.isArray(previous)
+          ? previous
+          : [])
+      ]);
+
+      notify?.(t.savedMessage);
+
+    } catch (err) {
+      console.error(
+        "AI crop diagnosis failed:",
+        err
+      );
+
+      if (mountedRef.current) {
+        setError(t.aiError);
+      }
+
+    } finally {
+      busyRef.current = false;
+
+      if (mountedRef.current) {
+        setBusy(false);
+      }
+    }
+  };
+
+
+  // ========================================
+  // RESET FORM
+  // ========================================
 
   const reset = () => {
+    if (busyRef.current) return;
+
+    setCrop("");
+    setStage("Unknown");
+    setDistrict(farmer?.district || "");
     setSymptoms([]);
-    setDetails('');
-    setImage(null);
+    setDetails("");
+
+    removeImage();
+
     setResult(null);
-    setCrop('');
-    setStage('Vegetative growth');
+    setError("");
+    setTranslationResult(null);
+    setTranslationError("");
   };
 
-  const translatedSymptoms = (items) =>
+
+  // ========================================
+  // OPEN PREVIOUS REPORT
+  // ========================================
+
+  const openReport = (record) => {
+    if (busyRef.current) return;
+
+    setTranslationResult(null);
+    setTranslationError("");
+    setResult(record);
+  };
+
+
+  // ========================================
+  // DELETE PREVIOUS REPORT
+  // ========================================
+
+  const deleteReport = (id) => {
+    if (busyRef.current) return;
+
+    setDiagnoses(previous =>
+      (Array.isArray(previous) ? previous : [])
+        .filter(item => item.id !== id)
+    );
+
+    if (result?.id === id) {
+      setResult(null);
+    }
+  };
+
+
+  // ========================================
+  // TRANSLATE SYMPTOM LABELS
+  // ========================================
+
+  const translatedSymptoms = (items = []) =>
     items.map(item => {
       const index = symptomKeys.indexOf(item);
-      return index >= 0 ? t.symptomOptions[index] : item;
+
+      return index >= 0
+        ? t.symptomOptions[index]
+        : item;
     });
 
+
+  // ========================================
+  // USER INTERFACE
+  // ========================================
+
   return (
-    <>
+    <div data-no-translate>
+
       <PageIntro
         kicker={t.kicker}
         title={t.title}
         desc={t.desc}
-        action={<span className="status-pill">{t.status}</span>}
+        action={
+          <span className="status-pill">
+            {t.status}
+          </span>
+        }
       />
 
       <div className="notice-card warning">
-        <b>{t.important}</b> {t.limitation}
+        <b>{t.important}</b>{" "}
+        {t.limitation}
       </div>
 
+
+      {/* =================================
+          DIAGNOSIS FORM
+      ================================= */}
+
       <div className="two-col">
-        <form className="panel-card" onSubmit={assess}>
+
+        <form
+          className="panel-card"
+          onSubmit={assess}
+        >
+
           <div className="panel-head">
             <div>
-              <span className="eyebrow">{t.newCase}</span>
+              <span className="eyebrow">
+                {t.newCase}
+              </span>
+
               <h3>{t.describe}</h3>
             </div>
-            <span className="panel-icon">🌿</span>
+
+            <span className="panel-icon">
+              🌿
+            </span>
           </div>
 
-          <div className="form-grid">
-            <Field label={t.crop}>
+          <fieldset
+            disabled={busy}
+            style={{
+              border: 0,
+              padding: 0,
+              margin: 0,
+              minWidth: 0
+            }}
+          >
+
+            {/* PHOTO UPLOAD */}
+
+            <label className="upload-control mt-3">
+
+              📷 {t.attach}
+
               <input
-                value={crop}
-                onChange={e => setCrop(e.target.value)}
-                placeholder={t.cropPlaceholder}
-                required
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={event =>
+                  selectImage(
+                    event.target.files?.[0]
+                  )
+                }
               />
-            </Field>
 
-            <Field label={t.stage}>
-              <select
-                value={stage}
-                onChange={e => setStage(e.target.value)}
-              >
-                {stageKeys.map((key, index) => (
-                  <option key={key} value={key}>
-                    {t.stages[index]}
-                  </option>
-                ))}
-              </select>
-            </Field>
+              <small>
+                {image
+                  ? `${t.selected} ${image.name}`
+                  : t.photoNote}
+              </small>
 
-            <Field label={t.district}>
-              <input
-                value={district}
-                onChange={e => setDistrict(e.target.value)}
-                placeholder={t.districtPlaceholder}
-              />
-            </Field>
-          </div>
+            </label>
 
-          <div className="form-label mt-3">{t.symptoms}</div>
-
-          <div className="check-grid symptom-grid">
-            {symptomKeys.map((symptom, index) => (
-              <label className="check-item" key={symptom}>
-                <input
-                  type="checkbox"
-                  checked={symptoms.includes(symptom)}
-                  onChange={() => toggle(symptom)}
-                />
-                {t.symptomOptions[index]}
-              </label>
-            ))}
-          </div>
-
-          <Field label={t.observations}>
-            <textarea
-              rows="4"
-              value={details}
-              onChange={e => setDetails(e.target.value)}
-              placeholder={t.observationsPlaceholder}
-            />
-          </Field>
-
-          <label className="upload-control mt-3">
-            📷 {t.attach}
+            {/* CAMERA INPUT */}
 
             <input
+              ref={cameraInputRef}
               type="file"
               accept="image/*"
-              onChange={e => preview(e.target.files?.[0])}
+              capture="environment"
+              style={{ display: "none" }}
+              onChange={event =>
+                selectImage(
+                  event.target.files?.[0]
+                )
+              }
             />
-
-            <small>
-              {image
-                ? `${t.selected} ${image.name}`
-                : t.photoNote}
-            </small>
-          </label>
-
-          {image && (
-            <img
-              className="diagnosis-preview"
-              src={URL.createObjectURL(image)}
-              alt="Selected crop symptom preview"
-            />
-          )}
-
-          <div className="form-actions">
-            <button className="btn-primary">
-              {t.create}
-            </button>
 
             <button
               type="button"
-              className="btn-outline"
-              onClick={reset}
+              className="btn-outline mt-3"
+              onClick={() =>
+                cameraInputRef.current?.click()
+              }
             >
-              {t.reset}
+              📸 {t.camera}
             </button>
-          </div>
+
+            <p className="muted small-text mt-3">
+              {t.privacy}
+            </p>
+
+
+            {/* IMAGE PREVIEW */}
+
+            {image && previewUrl && (
+              <div className="mt-3">
+
+                <img
+                  className="diagnosis-preview"
+                  src={previewUrl}
+                  alt={t.attach}
+                  style={{
+                    width: "100%",
+                    maxHeight: "320px",
+                    objectFit: "contain",
+                    borderRadius: "16px"
+                  }}
+                />
+
+                <button
+                  type="button"
+                  className="btn-outline mt-3"
+                  onClick={removeImage}
+                >
+                  {t.remove}
+                </button>
+
+              </div>
+            )}
+
+
+            {/* CROP DETAILS */}
+
+            <div className="form-grid mt-3">
+
+              <Field label={t.crop}>
+                <input
+                  value={crop}
+                  onChange={event =>
+                    setCrop(event.target.value)
+                  }
+                  placeholder={t.cropPlaceholder}
+                />
+              </Field>
+
+              <Field label={t.stage}>
+                <select
+                  value={stage}
+                  onChange={event =>
+                    setStage(event.target.value)
+                  }
+                >
+                  {stageKeys.map((key, index) => (
+                    <option
+                      key={key}
+                      value={key}
+                    >
+                      {t.stages[index]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field label={t.district}>
+                <input
+                  value={district}
+                  onChange={event =>
+                    setDistrict(event.target.value)
+                  }
+                  placeholder={t.districtPlaceholder}
+                />
+              </Field>
+
+            </div>
+
+
+            {/* SYMPTOM SELECTION */}
+
+            <div className="form-label mt-3">
+              {t.symptoms}
+            </div>
+
+            <div className="check-grid symptom-grid">
+
+              {symptomKeys.map((symptom, index) => (
+                <label
+                  className="check-item"
+                  key={symptom}
+                >
+                  <input
+                    type="checkbox"
+                    checked={symptoms.includes(symptom)}
+                    onChange={() => toggle(symptom)}
+                  />
+
+                  {t.symptomOptions[index]}
+                </label>
+              ))}
+
+            </div>
+
+
+            {/* ADDITIONAL INFORMATION */}
+
+            <Field label={t.observations}>
+
+              <textarea
+                rows="4"
+                value={details}
+                onChange={event =>
+                  setDetails(event.target.value)
+                }
+                placeholder={t.observationsPlaceholder}
+              />
+
+            </Field>
+
+
+            {/* FORM BUTTONS */}
+
+            <div className="form-actions">
+
+              <button
+                type="submit"
+                className="btn-primary"
+                disabled={busy}
+              >
+                {busy
+                  ? t.analysing
+                  : t.create}
+              </button>
+
+              <button
+                type="button"
+                className="btn-outline"
+                onClick={reset}
+                disabled={busy}
+              >
+                {t.reset}
+              </button>
+
+            </div>
+
+          </fieldset>
+
         </form>
 
+
+        {/* =================================
+            PHOTO GUIDE
+        ================================= */}
+
         <div className="panel-card">
+
           <div className="panel-head">
             <div>
-              <span className="eyebrow">{t.checklist}</span>
+              <span className="eyebrow">
+                {t.checklist}
+              </span>
+
               <h3>{t.observe}</h3>
             </div>
-            <span className="panel-icon">🔎</span>
+
+            <span className="panel-icon">
+              🔎
+            </span>
           </div>
 
           <ul className="result-list">
+
             {t.checklistItems.map((item, index) => (
-              <li key={index}>{item}</li>
+              <li key={index}>
+                {item}
+              </li>
             ))}
+
           </ul>
 
-          <p className="muted small-text">{t.expertNote}</p>
+          <p className="muted small-text">
+            {t.expertNote}
+          </p>
+
         </div>
+
       </div>
 
-      {result && (
-        <div className="panel-card result-panel">
-          <div className="panel-head">
-            <div>
-              <span className="eyebrow">{t.result}</span>
-              <h3>{result.crop} · {t.possible}</h3>
+
+      {/* =================================
+          AI LOADING STATE
+      ================================= */}
+
+      {busy && (
+        <div
+          className="panel-card mt-3"
+          role="status"
+          aria-live="polite"
+          style={{
+            textAlign: "center",
+            padding: "35px"
+          }}
+        >
+
+          <div
+            className="spinner-border text-success"
+            role="status"
+            aria-hidden="true"
+          />
+
+          <h3 className="mt-3">
+            {t.analysing}
+          </h3>
+
+          <p className="muted">
+            {t.analysingNote}
+          </p>
+
+        </div>
+      )}
+
+
+      {/* =================================
+          ERROR MESSAGE
+      ================================= */}
+
+      {error && (
+        <div
+          className="notice-card warning mt-3"
+          role="alert"
+        >
+          {error}
+        </div>
+      )}
+
+
+      {/* =================================
+          AI DIAGNOSIS REPORT
+      ================================= */}
+
+      {result && displayedReport && !busy && (
+
+        <div
+          ref={resultRef}
+          className="mt-3"
+          style={{
+            scrollMarginTop: "100px"
+          }}
+        >
+
+          {/* REPORT HEADER */}
+
+          <div className="panel-card result-panel">
+
+            <div className="panel-head">
+
+              <div>
+                <span className="eyebrow">
+                  {t.result}
+                </span>
+
+                <h2>
+                  {displayedReport.diagnosis}
+                </h2>
+              </div>
+
+              <span className="status-pill">
+                {t.preliminary}
+              </span>
+
             </div>
-            <span className="status-pill">{t.notDiagnosis}</span>
+
+
+            {/* TRANSLATION STATUS */}
+
+            {translating && (
+              <div
+                className="notice-card mt-3"
+                role="status"
+              >
+
+                <span
+                  className="spinner-border spinner-border-sm me-2"
+                  aria-hidden="true"
+                />
+
+                {t.translating}
+
+              </div>
+            )}
+
+            {translationFailed && (
+              <div className="notice-card warning mt-3">
+
+                <p>{t.translationError}</p>
+
+                <button
+                  type="button"
+                  className="btn-outline"
+                  onClick={() => {
+                    setTranslationError("");
+
+                    setTranslationRetry(
+                      previous => previous + 1
+                    );
+                  }}
+                >
+                  {t.retry}
+                </button>
+
+              </div>
+            )}
+
+
+            {/* MAIN REPORT DETAILS */}
+
+            <div className="row g-3 mt-2">
+
+              <div className="col-12 col-md-6">
+                <div className="panel-card h-100">
+
+                  <span className="eyebrow">
+                    {t.cropDetected}
+                  </span>
+
+                  <h3 className="mt-2">
+                    🌱 {displayedReport.crop}
+                  </h3>
+
+                </div>
+              </div>
+
+              <div className="col-12 col-md-6">
+                <div className="panel-card h-100">
+
+                  <span className="eyebrow">
+                    {t.category}
+                  </span>
+
+                  <h3 className="mt-2">
+                    {displayedReport.category}
+                  </h3>
+
+                </div>
+              </div>
+
+              <div className="col-12 col-md-6">
+                <div className="panel-card h-100">
+
+                  <span className="eyebrow">
+                    {t.urgency}
+                  </span>
+
+                  <p className="mt-2">
+                    {displayedReport.urgency}
+                  </p>
+
+                </div>
+              </div>
+
+              <div className="col-12 col-md-6">
+                <div className="panel-card h-100">
+
+                  <span className="eyebrow">
+                    {t.imageQuality}
+                  </span>
+
+                  <p className="mt-2">
+                    {displayedReport.imageQuality}
+                  </p>
+
+                </div>
+              </div>
+
+            </div>
+
+
+            {/* OVERALL SUMMARY */}
+
+            <div className="mt-4">
+
+              <h3>{t.summary}</h3>
+
+              <p>
+                {displayedReport.summary}
+              </p>
+
+            </div>
+
+            <p className="muted small-text mt-3">
+
+              {result.imageBased
+                ? t.imageBased
+                : t.descriptionOnly}
+
+              {" · "}
+
+              {result.district || t.noLocation}
+
+              {" · "}
+
+              {formatDate(result.created, lang)}
+
+            </p>
+
           </div>
 
+
+          {/* =================================
+              DETAILED REPORT SECTIONS
+          ================================= */}
+
+          <div className="row g-3 mt-2">
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.visibleSymptoms}
+                icon="🔍"
+                items={displayedReport.visibleSymptoms}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.possibleCauses}
+                icon="🦠"
+                items={displayedReport.possibleCauses}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.immediateCare}
+                icon="🛡️"
+                items={displayedReport.immediateCare}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.treatment}
+                icon="🌿"
+                items={displayedReport.treatment}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.prevention}
+                icon="🌱"
+                items={displayedReport.prevention}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <ReportSection
+                title={t.nextChecks}
+                icon="📋"
+                items={displayedReport.nextChecks}
+                emptyText={t.noDetails}
+              />
+            </div>
+
+            <div className="col-12">
+              <ReportSection
+                title={t.limitations}
+                icon="⚠️"
+                items={displayedReport.limitations}
+                emptyText={t.limitation}
+              />
+            </div>
+
+          </div>
+
+
+          {/* SAFETY NOTICE */}
+
+          <div className="notice-card warning mt-3">
+
+            <b>{t.important}</b>{" "}
+
+            {t.limitation}
+
+          </div>
+
+          <p className="muted small-text mt-3">
+            ✓ {t.saved}
+          </p>
+
+        </div>
+      )}
+
+
+      {/* =================================
+          OLD SYMPTOM RECORD COMPATIBILITY
+      ================================= */}
+
+      {result && !result.report && !busy && (
+
+        <div
+          ref={resultRef}
+          className="panel-card result-panel mt-3"
+        >
+
+          <div className="panel-head">
+
+            <div>
+              <span className="eyebrow">
+                {t.oldReport}
+              </span>
+
+              <h3>{result.crop}</h3>
+            </div>
+
+          </div>
+
+          <div className="notice-card warning">
+            {t.oldNote}
+          </div>
+
+          <h4 className="mt-3">
+            {t.possibleCauses}
+          </h4>
+
           <ul className="result-list">
-            {result.causes.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
+
+            {(result.causes || []).map(
+              (item, index) => (
+                <li key={index}>{item}</li>
+              )
+            )}
+
           </ul>
 
           <h4>{t.nextChecks}</h4>
 
           <ul className="result-list">
-            {result.nextSteps.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
+
+            {(result.nextSteps || []).map(
+              (item, index) => (
+                <li key={index}>{item}</li>
+              )
+            )}
+
           </ul>
 
-          <p className="muted small-text">
-            {t.saved} {formatDateTime(result.created, lang)}
-            {' · '}
-            {result.district || t.noLocation}
-            {' · '}
-            {t.stages[stageKeys.indexOf(result.stage)] || result.stage}
-          </p>
         </div>
       )}
 
-      {diagnoses.length > 0 && (
-        <div className="panel-card">
+
+      {/* =================================
+          PREVIOUS DIAGNOSIS REPORTS
+      ================================= */}
+
+      {records.length > 0 && (
+
+        <div className="panel-card mt-3">
+
           <div className="panel-head">
+
             <div>
-              <span className="eyebrow">{t.history}</span>
+              <span className="eyebrow">
+                {t.history}
+              </span>
+
               <h3>{t.previous}</h3>
             </div>
-            <span className="count-pill">{diagnoses.length}</span>
+
+            <span className="count-pill">
+              {records.length}
+            </span>
+
           </div>
 
-          {diagnoses.slice(0, 8).map(record => (
-            <div className="activity-row" key={record.id}>
+          {records.map(record => (
+
+            <div
+              className="activity-row"
+              key={record.id}
+              style={{
+                flexWrap: "wrap",
+                gap: "12px"
+              }}
+            >
+
               <span className="activity-bullet" />
 
-              <div>
+              <div style={{ flex: 1 }}>
+
                 <b>
-                  {record.crop}
-                  {' · '}
-                  {record.symptoms?.length
-                    ? translatedSymptoms(record.symptoms).join(', ')
-                    : t.descriptionOnly}
+                  {record.report?.crop ||
+                    record.crop}
                 </b>
 
                 <p>
-                  {formatDate(record.created, lang)}
-                  {' · '}
-                  {record.district || t.locationNotSet}
+                  {record.report?.diagnosis ||
+                    (
+                      record.symptoms?.length
+                        ? translatedSymptoms(
+                            record.symptoms
+                          ).join(", ")
+                        : t.descriptionOnly
+                    )}
                 </p>
+
+                <small className="muted">
+
+                  {formatDate(record.created, lang)}
+
+                  {" · "}
+
+                  {record.district || t.noLocation}
+
+                </small>
+
               </div>
 
               <button
                 type="button"
+                className="btn-outline"
+                disabled={busy}
+                onClick={() => openReport(record)}
+              >
+                {t.open}
+              </button>
+
+              <button
+                type="button"
                 className="mini-delete"
-                aria-label="Delete symptom record"
+                aria-label={t.delete}
+                title={t.delete}
+                disabled={busy}
                 onClick={() =>
-                  setDiagnoses(diagnoses.filter(x => x.id !== record.id))
+                  deleteReport(record.id)
                 }
               >
                 ×
               </button>
+
             </div>
           ))}
+
         </div>
       )}
-    </>
+
+    </div>
   );
 }
 
-export default CropDiagnosis;
+export default DiseaseDiagnosis;

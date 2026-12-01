@@ -72,12 +72,47 @@ export const schemes = [
 ];
 
 export const soilLibrary = [
-  { name:'Black cotton soil', image:'/soil-images/BLACK_COTTON_SOIL.jpg', texture:'Clayey', water:'High water-holding capacity; drainage management is important.', crops:'Cotton, sorghum, pulses and selected oilseeds, depending on local conditions.' },
-  { name:'Red soil', image:'/soil-images/RED_SOIL.jpg', texture:'Sandy loam to clay loam', water:'Often lower organic matter and variable water retention.', crops:'Ragi, groundnut, pulses and millets, depending on rainfall and fertility.' },
-  { name:'Laterite soil', image:'/soil-images/LATERITE_SOIL.jpg', texture:'Gravelly to loamy', water:'Can be acidic and relatively low in some nutrients.', crops:'Arecanut, cashew, coffee and selected horticultural crops with suitable management.' },
-  { name:'Coastal alluvial soil', image:'/soil-images/COASTAL_ALLUVIAL_SOIL.jpg', texture:'Silty to clayey', water:'Properties vary with drainage, salinity and local texture.', crops:'Rice, coconut and other locally suitable crops.' },
-  { name:'Forest soil', image:'/soil-images/FOREST_SOIL.jpg', texture:'Variable', water:'Organic matter and depth vary substantially by location.', crops:'Crop suitability requires local soil and slope assessment.' },
-  { name:'Reed sandy loam', image:'/soil-images/REED_SANDY_LOAM_SOIL.jpg', texture:'Sandy loam', water:'Faster drainage and lower moisture retention than clay soils.', crops:'Groundnut, pulses and selected vegetables with irrigation planning.' }
+  {
+    name: 'Black cotton soil',
+    image: `${import.meta.env.BASE_URL}soil-images/BLACK_COTTON_SOIL.jpg`,
+    texture: 'Clayey',
+    water: 'High water-holding capacity; drainage management is important.',
+    crops: 'Cotton, sorghum, pulses and selected oilseeds, depending on local conditions.'
+  },
+  {
+    name: 'Red soil',
+    image: `${import.meta.env.BASE_URL}soil-images/RED_SOIL.jpg`,
+    texture: 'Sandy loam to clay loam',
+    water: 'Often lower organic matter and variable water retention.',
+    crops: 'Ragi, groundnut, pulses and millets, depending on rainfall and fertility.'
+  },
+  {
+    name: 'Laterite soil',
+    image: `${import.meta.env.BASE_URL}soil-images/LATERITE_SOIL.jpg`,
+    texture: 'Gravelly to loamy',
+    water: 'Can be acidic and relatively low in some nutrients.',
+    crops: 'Arecanut, cashew, coffee and selected horticultural crops with suitable management.'
+  },
+  {
+    name: 'Coastal alluvial soil',
+    image: `${import.meta.env.BASE_URL}soil-images/COASTAL_ALLUVIAL_SOIL.jpg`,
+    texture: 'Silty to clayey',
+    water: 'Properties vary with drainage, salinity and local texture.',
+    crops: 'Rice, coconut and other locally suitable crops.'
+  },
+  {
+    name: 'Forest soil',
+    image: `${import.meta.env.BASE_URL}soil-images/FOREST_SOIL.jpg`,
+    texture: 'Variable',
+    water: 'Organic matter and depth vary substantially by location.',
+    crops: 'Crop suitability requires local soil and slope assessment.'
+  },
+  {
+    name: 'Reed sandy loam',
+    image: `${import.meta.env.BASE_URL}soil-images/REED_SANDY_LOAM_SOIL.jpg`,
+    texture: 'Sandy loam',
+    water: 'Faster drainage and lower moisture retention than clay soils.',
+    crops: 'Groundnut, pulses and selected vegetables with irrigation planning.'
+  }
 ];
-
 export const defaultFarmer = { name:'Farmer', mobile:'', state:'Karnataka', district:'Bengaluru Rural', village:'', land:'', water:'', language:'en' };
