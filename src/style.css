@@ -4338,3 +4338,61 @@ textarea {
 :root[data-theme="dark"] .notice-card { background: #42391f; border-color: #77633c; color: #f6e3b6; }
 :root[data-theme="dark"] .notice-card.warning { background: #442d29; border-color: #86594c; color: #ffdbcc; }
 .sidebar button:focus-visible, .service-card:focus-visible { outline: 3px solid #e5b84b; outline-offset: 2px; }
+/* =========================================
+   SOFT SAGE SIDEBAR - LIGHT MODE
+========================================= */
+
+:root:not([data-theme="dark"]) .sidebar {
+    background: #EDF3E9;
+    color: #20352B;
+    border-right: 1px solid #D8E4D4;
+    box-shadow: 3px 0 15px rgba(23, 77, 50, 0.04);
+}
+
+:root:not([data-theme="dark"]) .sidebar .brand {
+    color: #174D32;
+}
+
+:root:not([data-theme="dark"]) .sidebar .brand small,
+:root:not([data-theme="dark"]) .sidebar .side-caption,
+:root:not([data-theme="dark"]) .sidebar .side-foot,
+:root:not([data-theme="dark"]) .sidebar .farmer-mini small {
+    color: #526B55;
+}
+
+:root:not([data-theme="dark"]) .sidebar .side-link {
+    background: transparent;
+    color: #405A45;
+    border-left: 3px solid transparent;
+}
+
+:root:not([data-theme="dark"]) .sidebar .side-link:hover {
+    background: #E0EDDC;
+    color: #174D32;
+}
+
+:root:not([data-theme="dark"]) .sidebar .side-link.active {
+    background: #D5E8D2;
+    color: #174D32;
+    border-left-color: #43853B;
+    font-weight: 800;
+}
+
+:root:not([data-theme="dark"]) .sidebar .nav-dot {
+    background: #43853B;
+}
+
+:root:not([data-theme="dark"]) .sidebar .farmer-mini {
+    color: #20352B;
+    border-color: #D8E4D4;
+}
+
+:root:not([data-theme="dark"]) .sidebar .theme-switch {
+    background: #F8FBF6;
+    border-color: #D8E4D4;
+    color: #405A45;
+}
+
+:root:not([data-theme="dark"]) .sidebar .logout-link {
+    color: #A34532;
+}
