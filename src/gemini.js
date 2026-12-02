@@ -12,7 +12,7 @@ const ai = apiKey
 
 // Primary and backup models
 const PRIMARY_MODEL = "gemini-4-hydrogen";
-const BACKUP_MODEL = "gemini-3.1-flash-lite";
+const BACKUP_MODEL = "gemini-3.5-flash-lite";
 
 const languages = {
   en: "English",
